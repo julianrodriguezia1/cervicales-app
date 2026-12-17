@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cervicales app</title>
 <meta name="description" content="Programa de ejercicios para dolor cervical con la fuente de cada indicación, y registro diario de dolor, adherencia, sueño y actividad.">
 <meta name="theme-color" content="#0a0a0a">
@@ -15,372 +15,521 @@
 <link rel="apple-touch-icon" href="icono-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --fondo:#0a0a0a; --fondo-2:#141414; --fondo-3:#1c1c1c;
-  --texto:#ffffff; --texto-suave:#cccccc; --texto-tenue:#8a8a8a;
-  --acento:#ff7a00; --acento-humo:#2a1a08;
-  --linea:#262626; --linea-fina:#1c1c1c;
-  --ok:#4ade80; --alerta:#f87171;
+  --fondo:#0a0a0a; --fondo-2:#161617; --fondo-3:#212123;
+  --texto:#ffffff; --texto-suave:#cccccc; --texto-tenue:#a0a0a3;
+  --acento:#ff7a00; --sobre-acento:#140900;
+  --linea:#2c2c2f;
+  --ok:#4ade80; --alerta:#ff8a80;
   --titulo:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
   --cuerpo:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --sale:cubic-bezier(.23,1,.32,1);
+  --nav:4.1rem;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html{color-scheme:dark;overflow-y:scroll}
 body{
-  background-color:var(--fondo); color:var(--texto);
-  font-family:var(--cuerpo); font-size:16px; line-height:1.6;
-  -webkit-font-smoothing:antialiased;
+  background:var(--fondo);color:var(--texto);
+  font-family:var(--cuerpo);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased;
 }
-.hoja{max-width:60rem;margin:0 auto;padding:2.5rem 1.25rem 5rem}
-
-h1,h2,h3{font-family:var(--titulo);margin:0;text-wrap:balance}
-h1{font-size:clamp(2rem,6vw,2.9rem);letter-spacing:-.025em;line-height:1.04}
-h2{font-size:1.05rem}
-/* Encabezado de seccion: etiqueta chica en mono + una linea que la cruza.
-   Lo importante de la pantalla es el bloque de accion, no los titulos. */
-.eyebrow{
-  font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--texto-tenue);display:flex;align-items:center;gap:.9rem;margin:0 0 .9rem;
-}
-.eyebrow::after{content:"";flex:1;height:1px;background:var(--linea)}
-.kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acento);margin:0 0 .6rem}
-.cabecera{padding-bottom:1.3rem;margin-bottom:2rem;border-bottom:1px solid var(--linea)}
-.cabecera h1{margin:.35rem 0 0}
-.sub{color:var(--texto-tenue);font-size:.9rem;margin:.5rem 0 0}
-
-section{margin:2.6rem 0 0}
-section:first-of-type{margin-top:0}
-.panel{background:var(--fondo-2);border:1px solid var(--linea);border-radius:10px;padding:1.25rem 1.25rem 1.4rem}
-.panel + .panel{margin-top:1rem}
-
-/* ---- métricas ---- */
-/* Las metricas informan, no mandan: van en una tira compacta, sin cajas. */
-.metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:1px;
-  background:var(--linea);border:1px solid var(--linea);border-radius:11px;overflow:hidden}
-.metrica{background:var(--fondo-2);padding:.85rem .95rem}
-.metrica .n{font-family:var(--titulo);font-size:1.5rem;line-height:1.05;color:var(--acento);
-  letter-spacing:-.02em}
-.metrica .n.tenue{color:var(--texto-tenue)}
-.metrica .et{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--texto-tenue);margin-top:.35rem}
-.metrica .pie{font-size:.72rem;color:var(--texto-tenue);margin-top:.4rem;line-height:1.4}
-
-/* ---- formulario ---- */
-.campo{margin:1.15rem 0 0}
-.campo:first-child{margin-top:0}
-label.et{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-tenue);margin-bottom:.45rem}
-.fila{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
-input[type=date],input[type=number],textarea{
-  background:var(--fondo-3);border:1px solid var(--linea);color:var(--texto);
-  font-family:var(--cuerpo);font-size:.95rem;border-radius:7px;padding:.55rem .7rem;
-}
-input[type=number]{width:7rem}
-textarea{width:100%;min-height:3.5rem;resize:vertical}
-input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acento);outline-offset:1px}
-
-.escala{display:flex;gap:.35rem;flex-wrap:wrap}
-.escala button{
-  background:var(--fondo-3);border:1px solid var(--linea);color:var(--texto-suave);
-  font-family:var(--mono);font-size:.9rem;min-width:2.5rem;padding:.5rem 0;border-radius:7px;cursor:pointer;
-}
-.escala button:hover{border-color:var(--acento)}
-.escala button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#0a0a0a;font-weight:600}
-
-.toggle{display:flex;gap:.5rem}
-.toggle button{
-  background:var(--fondo-3);border:1px solid var(--linea);color:var(--texto-suave);
-  font-family:var(--cuerpo);font-size:.9rem;padding:.55rem 1.1rem;border-radius:7px;cursor:pointer;
-}
-.toggle button:hover{border-color:var(--acento)}
-.toggle button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#0a0a0a;font-weight:600}
-
-.btn{
-  background:var(--acento);border:1px solid var(--acento);color:#0a0a0a;
-  font-family:var(--cuerpo);font-weight:600;font-size:.95rem;
-  padding:.65rem 1.4rem;border-radius:7px;cursor:pointer;
-}
-.btn:hover{filter:brightness(1.1)}
-.btn.sec{background:transparent;color:var(--texto-suave);border-color:var(--linea)}
-.btn.sec:hover{border-color:var(--acento);color:var(--texto);filter:none}
-.acciones{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem}
-.aviso{font-size:.85rem;color:var(--ok);margin-left:.2rem}
-
-/* ---- gráfico ---- */
-.grafico{width:100%;height:150px;display:block}
-.leyenda{font-size:.75rem;color:var(--texto-tenue);margin-top:.5rem}
-
-/* ---- tabla ---- */
-.tabla-wrap{overflow-x:auto;margin-top:1rem}
-table{border-collapse:collapse;width:100%;font-size:.88rem}
-th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--linea-fina);white-space:nowrap}
-th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-tenue);border-bottom:1px solid var(--linea)}
-td.num{font-family:var(--mono)}
-tr:hover td{background:var(--fondo-2)}
-td.nota{white-space:normal;color:var(--texto-tenue);max-width:18rem}
-.si{color:var(--ok)} .no{color:var(--texto-tenue)}
-
-/* ---- hitos ---- */
-.hitos{list-style:none;padding:0;margin:1rem 0 0}
-.hitos li{display:flex;gap:.75rem;align-items:baseline;padding:.45rem 0;border-bottom:1px solid var(--linea-fina);font-size:.9rem}
-.hitos .cuando{font-family:var(--mono);font-size:.78rem;color:var(--acento);min-width:6.5rem}
-.hitos li.pasado .cuando{color:var(--texto-tenue)}
-
-/* ---- alarma ---- */
-.alarma{border:1px solid var(--alerta);background:#1a0d0d;border-radius:10px;padding:1.1rem 1.25rem}
-.alarma h2{color:var(--alerta)}
-.alarma ul{margin:.7rem 0 0;padding-left:1.2rem;color:var(--texto-suave);font-size:.9rem}
-.alarma li{margin:.25rem 0}
-
-.nota-pie{font-size:.8rem;color:var(--texto-tenue);margin-top:2.5rem;border-top:1px solid var(--linea);padding-top:1rem}
-.nota-pie code{font-family:var(--mono);color:var(--texto-suave)}
+[hidden]{display:none !important}
+h1,h2,h3{font-family:var(--titulo);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,8.2vw,3.5rem);letter-spacing:-.03em;line-height:1.04}
+h2{font-size:1.35rem;letter-spacing:-.015em;line-height:1.2}
+h3{font-size:1.05rem;line-height:1.3}
+p{margin:0}
 a{color:var(--acento)}
-.vacio{color:var(--texto-tenue);font-size:.9rem;font-style:italic}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.sub{color:var(--texto-suave)}
+.chico{font-size:.875rem;color:var(--texto-tenue)}
+.vacio{color:var(--texto-tenue)}
+h1:focus{outline:none}
+#galeria h2{margin-bottom:1rem}
+.vista-titulo .chico{margin-top:.5rem}
 
-/* ---- hero: la accion del dia ----
-   Es lo unico que hay que hacer hoy, asi que ocupa el lugar y el peso que
-   ninguna de las otras secciones tiene. */
-.hero{
-  background:linear-gradient(180deg,var(--acento-humo),var(--fondo-2) 42%);
-  border:1px solid var(--linea);border-radius:14px;padding:1.4rem 1.4rem 1.2rem;
+/* ---- estructura: cuatro pantallas y una navegacion ----
+   En el celular la barra va abajo, al alcance del pulgar; en pantalla grande, arriba. */
+.hoja{max-width:68rem;margin:0 auto;padding:0 1.25rem calc(var(--nav) + 3rem + env(safe-area-inset-bottom))}
+.marca{display:none}
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(14,14,15,.96);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom);
 }
-.hero-semana{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.3rem}
-.tira{width:100%;max-width:15rem;height:auto;display:block}
-.tira-pie{margin:0;font-size:.8rem;color:var(--texto-suave)}
-.tira-pie b{color:var(--texto)}
-
-.hoy{display:grid;grid-template-columns:1fr;gap:.6rem}
-@media (min-width:34rem){ .hoy{grid-template-columns:1.4fr 1fr} }
-.acc{
-  background:var(--fondo-3);border:1px solid var(--linea);color:var(--texto);
-  text-align:left;padding:1rem 1.15rem;border-radius:11px;cursor:pointer;font-family:var(--cuerpo);
-  transition:border-color .15s,background .15s,transform .15s;
+.nav a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;height:var(--nav);
+  color:var(--texto-tenue);text-decoration:none;font-size:.78rem;font-weight:500;
 }
-.acc:hover{border-color:var(--acento);transform:translateY(-1px)}
-.acc .t{font-family:var(--titulo);font-size:1.05rem;display:block}
-.acc .d{font-size:.8rem;color:var(--texto-tenue);display:block;margin-top:.25rem;line-height:1.45}
-.acc-fuerte{background:var(--acento);border-color:var(--acento);color:#0a0a0a}
-.acc-fuerte .t{font-size:1.2rem}
-.acc-fuerte .d{color:rgba(10,10,10,.72)}
-.acc-fuerte:hover{filter:brightness(1.07);border-color:var(--acento)}
-.acc[disabled]{opacity:.5;cursor:default;transform:none;background:var(--fondo-3);
-  border-color:var(--linea);color:var(--texto)}
-.acc[disabled] .d{color:var(--texto-tenue)}
+.nav svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a[aria-current=page]{color:var(--acento)}
+.vista-titulo{padding:2rem 0 1.6rem}
+.vista-titulo p{margin-top:.6rem;max-width:38rem}
+.bloque-v{margin-top:3rem}
+.bloque-v > h2{margin-bottom:1rem}
+@media (min-width:52rem){
+  .hoja{padding:0 2rem 5rem}
+  .barra-sup{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 0}
+  .marca{display:flex;align-items:center;gap:.65rem;font-family:var(--titulo);font-weight:700;font-size:1.05rem}
+  .marca img{width:1.9rem;height:1.9rem;border-radius:7px}
+  .nav{position:static;display:flex;gap:.25rem;background:none;border:0;padding:0}
+  .nav a{height:2.6rem;padding:0 1.05rem;border-radius:999px;font-size:.95rem}
+  .nav svg{display:none}
+  .nav a[aria-current=page]{background:var(--fondo-3);color:var(--texto)}
+  .vista-titulo{padding:2.5rem 0 2rem}
+}
 
-/* Las figuras 3D las dibuja cuerpo3d.js; aca solo va la caja. Se giran arrastrando. */
+/* ---- botones ---- */
+.btn{
+  background:var(--acento);border:1px solid var(--acento);color:var(--sobre-acento);font-weight:600;
+  padding:.8rem 1.5rem;min-height:3rem;border-radius:999px;
+  transition:transform 140ms var(--sale),background-color 140ms ease,border-color 140ms ease;
+}
+.btn:active,.fila-rutina:active,.ficha:active,.op:active{transform:scale(.98)}
+.btn.sec{background:transparent;color:var(--texto);border-color:var(--linea)}
+.btn.grande{font-size:1.1rem;padding:1rem 2rem;min-height:3.5rem}
+.btn.chica{min-height:2.6rem;padding:.5rem 1.1rem;font-size:.9rem}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:#ff9130;border-color:#ff9130}
+  .btn.sec:hover{background:var(--fondo-3);border-color:var(--linea)}
+}
+.acciones{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.5rem}
+
+/* ---- portada: la persona haciendo el ejercicio ---- */
+.portada{display:flex;flex-direction:column-reverse;margin:0 -1.25rem;padding:0 1.25rem}
+.portada-fig{margin:0 -1.25rem -1.6rem}
+.portada-txt{position:relative;z-index:1}
+.portada .sub{margin:.8rem 0 1.4rem;max-width:30rem}
+.portada .btn{width:100%}
+@media (min-width:52rem){
+  .portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;margin:0;padding:0;gap:1rem}
+  .portada-fig{margin:0 -2rem 0 0}
+  .portada .btn{width:auto}
+}
+
+/* ---- figuras 3D: las dibuja cuerpo3d.js, aca va la caja ---- */
 .fig{
-  display:block;width:100%;aspect-ratio:4/3;border-radius:8px;
-  background:radial-gradient(circle at 50% 38%,#2b2b2e,#141415 75%);
-  touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;
+  display:block;width:100%;aspect-ratio:4/3;touch-action:pan-y;cursor:grab;
+  -webkit-user-select:none;user-select:none;
+  background:radial-gradient(circle at 50% 38%,#2b2b2e,#161617 75%);
 }
 .fig:active{cursor:grabbing}
-.fig-sin{margin:0;padding:1rem;font-size:.86rem;color:var(--texto-tenue);text-align:center}
-
-/* ---- plan ---- */
-.plan{background:var(--fondo-2);border:1px solid var(--linea);border-radius:10px;margin-top:1rem}
-.plan summary{
-  cursor:pointer;padding:1rem 1.25rem;font-family:var(--titulo);font-size:1rem;
-  list-style:none;display:flex;align-items:center;gap:.6rem;
+.fig-sin{padding:1.5rem;font-size:.9rem;color:var(--texto-tenue);text-align:center}
+.portada-fig .fig{
+  background:radial-gradient(closest-side at 50% 45%,#29292c,transparent);
+  -webkit-mask-image:linear-gradient(#000 72%,transparent 98%);mask-image:linear-gradient(#000 72%,transparent 98%);
 }
-.plan summary::-webkit-details-marker{display:none}
-.plan summary::before{content:"+";color:var(--acento);font-family:var(--mono);font-size:1.1rem}
-.plan[open] summary::before{content:"–"}
-.plan summary:hover{color:var(--acento)}
-.plan-cuerpo{padding:0 1.25rem 1.4rem;border-top:1px solid var(--linea);margin-top:0}
-.plan-cuerpo h3{font-family:var(--titulo);font-size:.95rem;color:var(--acento);margin:1.4rem 0 .5rem}
-.plan-cuerpo p{margin:.55rem 0;font-size:.92rem;color:var(--texto-suave)}
-.plan-cuerpo ul{margin:.55rem 0;padding-left:1.2rem;font-size:.92rem;color:var(--texto-suave)}
-.plan-cuerpo li{margin:.28rem 0}
-.plan-cuerpo table{margin:.6rem 0;width:100%;table-layout:fixed}
-.plan-cuerpo th,.plan-cuerpo td{white-space:normal;word-break:break-word;font-size:.86rem}
-.plan-cuerpo .chico{font-size:.8rem;color:var(--texto-tenue);font-style:italic}
-.plan-cuerpo b{color:var(--texto)}
-.plan-cuerpo code{font-family:var(--mono);font-size:.85em;color:var(--texto-suave)}
 
-.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.7rem;margin:.8rem 0 0}
-.galeria figure{margin:0;background:var(--fondo-3);border:1px solid var(--linea);border-radius:9px;padding:.45rem}
-.galeria figcaption{font-size:.72rem;color:var(--texto-tenue);text-align:center;margin-top:.3rem;line-height:1.35}
-
-/* ---- recordatorio ---- */
-.recordatorio{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin-top:1.1rem;
-  padding-top:1rem;border-top:1px solid var(--linea);font-size:.82rem;color:var(--texto-tenue)}
-.recordatorio .chico{font-size:.76rem}
-.recordatorio select{
-  background:var(--fondo-3);border:1px solid var(--linea);color:var(--texto);
-  font-family:var(--cuerpo);font-size:.88rem;border-radius:7px;padding:.4rem .55rem;
+/* ---- la semana, en vertebras ---- */
+.semana{display:grid;gap:.9rem;margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--linea)}
+.tira{display:grid;grid-template-columns:repeat(7,1fr);gap:.45rem;list-style:none;margin:0;padding:0}
+.tira li{display:grid;gap:.4rem;justify-items:center;font-size:.85rem;color:var(--texto-tenue)}
+.tira i{
+  display:grid;place-items:center;width:100%;max-width:4.5rem;height:2.6rem;border-radius:.95rem;background:var(--fondo-3);
 }
-.recordatorio .estado{font-family:var(--mono);font-size:.78rem;color:var(--acento)}
+.tira i::after{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--fondo)}
+.tira .hecha i{background:var(--acento)}
+.tira .hoy{color:var(--texto);font-weight:600}
+.tira .hoy i{box-shadow:0 0 0 2px var(--fondo),0 0 0 4px var(--texto-tenue)}
+.tira-pie b{color:var(--texto)}
+@media (min-width:52rem){.semana{grid-template-columns:1fr 1.15fr;align-items:center;gap:2rem;margin-top:1.5rem}}
+
+/* ---- rutinas cortas ---- */
+.rutinas{display:grid;gap:.6rem}
+.fila-rutina{
+  display:grid;grid-template-columns:6.4rem 1fr;gap:1rem;align-items:center;width:100%;text-align:left;
+  background:var(--fondo-2);border:0;border-radius:1.1rem;padding:0 1rem 0 0;overflow:hidden;
+  transition:transform 140ms var(--sale),background-color 140ms ease;
+}
+.fila-rutina .fig,.ficha .fig{pointer-events:none}
+.fila-rutina b,.ficha b{font-family:var(--titulo);display:block;line-height:1.3}
+.fila-rutina small{font-size:.875rem;color:var(--texto-tenue);display:block;margin-top:.15rem;line-height:1.4}
+.recordatorio{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1rem;font-size:.9rem;color:var(--texto-suave)}
+@media (min-width:52rem){
+  .rutinas{grid-template-columns:repeat(3,1fr);gap:1rem}
+  .fila-rutina{grid-template-columns:1fr;gap:0;padding:0;align-content:start}
+  .fila-rutina > span{padding:1rem 1.2rem 1.2rem}
+}
+@media (hover:hover) and (pointer:fine){.fila-rutina:hover,.ficha:hover{background:var(--fondo-3)}}
+
+/* ---- cargar el dia ---- */
+.carga{background:var(--fondo-2);border-radius:1.4rem;padding:1.4rem 1.15rem 1.5rem}
+.carga-cab{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.campo{margin:1.6rem 0 0;border:0;padding:0;min-width:0}
+.et{display:block;font-weight:600;margin-bottom:.6rem;padding:0}
+.et small{font-weight:400;font-size:.875rem;color:var(--texto-tenue)}
+input[type=date],input[type=number],textarea,select{
+  background:var(--fondo-3);border:1px solid transparent;border-radius:.7rem;padding:.6rem .8rem;min-height:2.75rem;
+}
+input[type=number]{width:6rem}
+textarea{width:100%;min-height:5rem;resize:vertical}
+::placeholder{color:var(--texto-tenue)}
+.con-unidad{display:flex;gap:.7rem;align-items:center;font-size:.9rem;color:var(--texto-tenue)}
+.escala{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;border-radius:.8rem;overflow:hidden}
+.escala button,.toggle button{
+  background:var(--fondo-3);border:0;min-height:3rem;padding:0;font-weight:500;
+  font-variant-numeric:tabular-nums;transition:background-color 140ms ease;
+}
+.escala button:focus-visible,.toggle button:focus-visible{outline-offset:-3px}
+.escala button[aria-pressed=true],.toggle button[aria-pressed=true]{background:var(--acento);color:var(--sobre-acento);font-weight:700}
+.puntas{display:flex;justify-content:space-between;font-size:.85rem;color:var(--texto-tenue);margin-top:.4rem}
+.toggle{display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:.8rem;overflow:hidden}
+.toggle button{min-width:4.6rem}
+.mas{margin-top:1.6rem;border-top:1px solid var(--linea)}
+.mas > summary,.plegable > summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:3.2rem;font-weight:600}
+summary::-webkit-details-marker{display:none}
+.mas > summary::after,.plegable > summary::after{
+  content:"";width:.55rem;height:.55rem;border:solid var(--texto-tenue);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);margin:0 .3rem;
+  transition:transform 180ms var(--sale);
+}
+.mas[open] > summary::after,.plegable[open] > summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.mas .campo:first-of-type{margin-top:.6rem}
+@media (min-width:52rem){
+  .carga{padding:1.8rem 2rem 2rem}
+  .carga-dos{display:grid;grid-template-columns:2fr 1fr;gap:2.5rem}
+  .mas-campos{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem}
+  .mas-campos .ancho{grid-column:1/-1}
+  .mas .campo:first-of-type{margin-top:1.6rem}
+}
+/* el aviso flota: se ve desde cualquier pantalla */
+.aviso{
+  position:fixed;left:50%;bottom:calc(var(--nav) + 1rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;
+  background:var(--texto);color:var(--fondo);font-weight:600;padding:.75rem 1.3rem;border-radius:999px;max-width:calc(100vw - 2rem);
+  transition:opacity 200ms var(--sale),transform 200ms var(--sale);
+}
+.aviso:empty{opacity:0;transform:translate(-50%,.6rem);pointer-events:none}
+
+/* ---- alarma ---- */
+.alarma{border-radius:1.1rem;background:#2a1312;padding:.2rem 1.15rem}
+.alarma > summary{color:var(--alerta)}
+.alarma > div,.alarma.fija{padding-bottom:1.1rem}
+.alarma.fija{padding-top:1.2rem}
+.alarma.fija h2{color:var(--alerta);margin-bottom:.5rem}
+.alarma ul{margin:.8rem 0 0;padding-left:1.2rem;color:var(--texto-suave)}
+.alarma li{margin:.35rem 0}
+
+/* ---- ejercicios ---- */
+.galeria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.ficha{
+  background:var(--fondo-2);border:0;border-radius:1.1rem;padding:0;overflow:hidden;text-align:left;
+  display:flex;flex-direction:column;transition:transform 140ms var(--sale),background-color 140ms ease;
+}
+.ficha b{padding:.75rem .9rem 1rem;font-size:.95rem}
+@media (min-width:44rem){.galeria{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.ficha b{font-size:1.05rem;padding:.9rem 1.1rem 1.2rem}}
+
+/* ---- progreso ---- */
+.grafico{width:100%;height:13rem;display:block;overflow:visible}
+.leyenda{font-size:.875rem;color:var(--texto-tenue);margin-top:.7rem}
+.metricas,.rev{display:grid;gap:0 3rem}
+.metrica,.rev-item{border-top:1px solid var(--linea);padding:1rem 0;display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;align-items:baseline}
+.metrica .et,.rev-item .t{font-weight:600;margin:0}
+.metrica .n,.rev-item .v{font-family:var(--titulo);font-weight:700;font-size:1.5rem;letter-spacing:-.02em;grid-column:2;grid-row:1;text-align:right}
+.metrica .n.tenue{color:var(--texto-tenue)}
+.metrica .pie,.rev-item .c{grid-column:1/-1;font-size:.9rem;color:var(--texto-tenue);max-width:34rem}
+.rev-item.bien .v{color:var(--ok)} .rev-item.mal .v{color:var(--alerta)}
+.veredicto{margin-top:1.4rem;color:var(--texto-suave);max-width:42rem;display:grid;gap:.8rem}
+.veredicto strong{color:var(--texto)}
+.hitos{list-style:none;padding:0;margin:0}
+.hitos li{display:grid;grid-template-columns:5.6rem 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--linea)}
+.hitos .cuando{font-family:var(--titulo);font-weight:700}
+.hitos small{display:block;font-size:.9rem;color:var(--texto-tenue);margin-top:.15rem}
+.hitos li.pasado{color:var(--texto-tenue)}
+.hitos li.vacio{display:block}
+@media (min-width:52rem){.metricas,.rev{grid-template-columns:1fr 1fr}}
+
+.tabla-wrap{overflow-x:auto;margin:0 -1.25rem;padding:0 1.25rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.7rem .9rem .7rem 0;border-top:1px solid var(--linea);vertical-align:top}
+th{font-weight:500;font-size:.875rem;color:var(--texto-tenue);border-top:0}
+#tabla th,#tabla td{white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums}
+#tabla td.nota{white-space:normal;color:var(--texto-tenue);min-width:12rem}
+.no{color:var(--texto-tenue)}
+
+/* ---- plan: para leer ---- */
+.lectura{max-width:44rem}
+.lectura section{margin-top:3rem}
+.lectura h2{margin-bottom:1rem}
+.lectura p{margin:.9rem 0;color:var(--texto-suave)}
+.lectura p b,.lectura li b{color:var(--texto)}
+.lectura ul{margin:0;padding-left:1.2rem;color:var(--texto-suave)}
+.lectura li{margin:.55rem 0}
+.lectura .chico{color:var(--texto-tenue)}
+.lectura td:first-child{font-weight:600;width:42%}
+
+/* ---- recordatorio de pausa ---- */
 .aviso-pausa{
-  position:fixed;left:0;right:0;top:0;z-index:60;background:var(--acento);color:#0a0a0a;
-  display:none;align-items:center;gap:1rem;padding:.85rem 1.25rem;font-weight:600;
-  box-shadow:0 2px 18px rgba(0,0,0,.5);
+  position:fixed;left:0;right:0;top:0;z-index:60;background:var(--acento);color:var(--sobre-acento);
+  display:none;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.9rem 1.25rem;font-weight:600;
 }
 .aviso-pausa[data-abierto=si]{display:flex}
-.aviso-pausa button{
-  background:#0a0a0a;color:#fff;border:none;border-radius:6px;padding:.45rem 1rem;
-  font-family:var(--cuerpo);font-weight:600;font-size:.85rem;cursor:pointer;
-}
-.aviso-pausa button.fantasma{background:transparent;color:#0a0a0a;border:1px solid rgba(0,0,0,.35)}
-.aviso-pausa .ml{margin-left:auto}
+.aviso-pausa span{flex:1 1 14rem}
+.aviso-pausa button{background:var(--fondo);color:#fff;border:0;border-radius:999px;min-height:2.6rem;padding:.4rem 1.1rem;font-weight:600}
+.aviso-pausa button.fantasma{background:transparent;color:inherit}
 
-/* ---- revisión ---- */
-.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
-.rev-item{border-left:2px solid var(--linea);padding-left:.9rem}
-.rev-item .t{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-tenue)}
-.rev-item .v{font-family:var(--titulo);font-size:1.35rem;margin-top:.2rem}
-.rev-item .c{font-size:.8rem;color:var(--texto-tenue);margin-top:.3rem;line-height:1.45}
-.rev-item.bien{border-left-color:var(--ok)}
-.rev-item.mal{border-left-color:var(--alerta)}
-.veredicto{margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--linea);
-  font-size:.92rem;color:var(--texto-suave)}
-.veredicto strong{color:var(--texto)}
-
-/* ---- runner ---- */
-.runner{
-  position:fixed;inset:0;background:rgba(6,6,6,.96);z-index:50;
-  display:none;align-items:center;justify-content:center;padding:1.25rem;
-}
-.runner[data-abierto=si]{display:flex}
-.runner-caja{
-  background:var(--fondo-2);border:1px solid var(--linea);border-radius:12px;
-  width:100%;max-width:34rem;padding:1.4rem 1.5rem 1.5rem;max-height:100%;overflow-y:auto;
-}
-.barra{height:4px;background:var(--fondo-3);border-radius:2px;overflow:hidden;margin-bottom:1.1rem}
-.barra i{display:block;height:100%;background:var(--acento);transform:scaleX(0);transform-origin:left;transition:transform 220ms cubic-bezier(.23,1,.32,1)}
-.runner .bloque{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acento)}
-.runner h3{font-family:var(--titulo);font-size:1.4rem;margin:.5rem 0 0;text-wrap:balance}
-.fig-caja{
-  background:var(--fondo-3);border:1px solid var(--linea);border-radius:11px;
-  padding:.35rem;margin:1.1rem 0 .2rem;
-}
-.fig-caja .fig{transition:opacity 220ms cubic-bezier(.23,1,.32,1)}
+/* ---- sesion guiada: pantalla entera, la figura manda ---- */
+.runner{position:fixed;inset:0;background:var(--fondo);z-index:50;display:none}
+.runner[data-abierto=si]{display:block}
+.runner-caja{height:100%;overflow-y:auto;display:flex;flex-direction:column}
+.barra{height:4px;background:var(--fondo-3);flex:none}
+.barra i{display:block;height:100%;background:var(--acento);transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--sale)}
+.r-cab{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem .6rem .5rem 1.25rem;flex:none;font-size:.9rem;color:var(--texto-suave)}
+.r-cab .paso{color:var(--texto-tenue);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-cab button{background:none;border:0;width:2.75rem;height:2.75rem;border-radius:50%;display:grid;place-items:center;flex:none}
+.r-cab svg{width:1.4rem;height:1.4rem;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.r-cuerpo{flex:1 0 auto;width:100%}
+.fig-caja .fig{transition:opacity 220ms var(--sale)}
 @starting-style{.fig-caja .fig{opacity:0}}
-.fig-mandos{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.5rem 0 0}
+.fig-mandos{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;padding:.7rem 1.25rem 0}
 .fig-mandos button{
-  background:transparent;border:1px solid var(--linea);color:var(--texto-suave);border-radius:999px;
-  font-family:var(--cuerpo);font-size:.8rem;padding:.45rem .85rem;min-height:2.25rem;cursor:pointer;
-  transition:transform 140ms cubic-bezier(.23,1,.32,1),border-color 140ms ease,color 140ms ease;
+  background:var(--fondo-3);border:0;border-radius:999px;font-size:.875rem;padding:.4rem .95rem;min-height:2.5rem;
+  transition:transform 140ms var(--sale),background-color 140ms ease;
 }
+#r-pausa-fig{margin-left:auto}
 .fig-mandos button:active{transform:scale(.97)}
-.fig-mandos button:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
-.fig-mandos button[aria-pressed=true]{border-color:var(--acento);color:var(--acento)}
-.fig-mandos .pista{margin-left:auto;font-size:.74rem;color:var(--texto-tenue)}
-@media (hover:hover) and (pointer:fine){.fig-mandos button:hover{border-color:var(--texto-tenue);color:var(--texto)}}
-.runner .dosis{font-family:var(--mono);font-size:1.05rem;color:var(--texto);margin:.7rem 0 0}
-.runner .como{color:var(--texto-suave);font-size:.94rem;margin:.8rem 0 0}
-.runner .cuidado{color:#fca5a5;font-size:.86rem;margin:.8rem 0 0}
-.runner .cuidado.es-falta{color:var(--texto-suave)}
-.chip-falta{
-  display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;
-  background:var(--acento-humo);color:var(--acento);border:1px solid var(--acento);
-  border-radius:4px;padding:.1rem .4rem;margin-right:.5rem;vertical-align:.08em;
-}
-/* La procedencia importa —es lo que distingue a esto de cualquier app de
-   ejercicios— pero no tiene que competir con la instruccion. Va plegada. */
-.fuente{margin:1rem 0 0;border-top:1px solid var(--linea);padding-top:.7rem}
-.fuente summary{
-  cursor:pointer;list-style:none;font-family:var(--mono);font-size:.64rem;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--texto-tenue);
-}
-.fuente summary::-webkit-details-marker{display:none}
-.fuente summary::before{content:"› ";color:var(--acento)}
-.fuente[open] summary::before{content:"⌄ "}
-.fuente summary:hover{color:var(--acento)}
-.runner .origen{color:var(--texto-tenue);font-size:.78rem;margin:.6rem 0 0;line-height:1.55}
-.reloj{font-family:var(--mono);font-size:3rem;line-height:1;color:var(--acento);margin:1rem 0 0;letter-spacing:-.02em}
+.fig-mandos button[aria-pressed=true]{background:var(--texto);color:var(--fondo)}
+.r-texto{padding:1.3rem 1.25rem 1.5rem}
+.r-texto h2{font-size:1.6rem}
+.reloj{font-family:var(--titulo);font-weight:700;font-size:4rem;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:1.1rem 0 .2rem}
 .reloj.quieto{color:var(--texto-tenue)}
+.dosis{font-weight:600;margin-top:.5rem}
+.como{color:var(--texto-suave);margin-top:.9rem;max-width:34rem}
+.como strong{color:var(--texto)}
+.cuidado{margin-top:1rem;color:var(--alerta);font-size:.95rem;max-width:34rem}
+.cuidado.es-falta{color:var(--texto-tenue)}
+.chip-falta{color:var(--acento);font-weight:700;margin-right:.5rem}
+.fuente{margin-top:1.4rem}
+.fuente summary{cursor:pointer;font-size:.9rem;color:var(--texto-tenue);text-decoration:underline;text-underline-offset:.25em;list-style:none;display:inline-block;padding:.4rem 0}
+.origen{font-size:.875rem;color:var(--texto-tenue);margin-top:.4rem;max-width:34rem}
+.intro ul{margin:.9rem 0 0;padding-left:1.15rem;color:var(--texto-suave)}
+.intro li{margin:.35rem 0}
+.intro strong{color:var(--texto)}
+.ops{display:grid;gap:.5rem;margin-top:1.3rem}
+.op{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;min-height:3.3rem;
+  background:var(--fondo-2);border:2px solid transparent;border-radius:.95rem;padding:.6rem 1.1rem;font-weight:600;
+  transition:transform 140ms var(--sale),border-color 140ms ease;
+}
+.op small{font-size:.9rem;font-weight:400;color:var(--texto-tenue);white-space:nowrap}
+.op[aria-pressed=true]{border-color:var(--acento)}
 .runner-pie{
-  display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.5rem;
-  position:sticky;bottom:-1.5rem;background:var(--fondo-2);padding:.8rem 0 1.5rem;margin-bottom:-1.5rem;
+  position:sticky;bottom:0;display:flex;gap:.6rem;flex:none;background:var(--fondo);border-top:1px solid var(--linea);
+  padding:.8rem 1.25rem calc(.8rem + env(safe-area-inset-bottom));
 }
-@media (max-width:30rem){
-  .runner{padding:.5rem}
-  .runner-caja{padding:1rem 1rem 1.5rem}
-  .runner-pie .btn{padding-left:1rem;padding-right:1rem}
-  .runner h3{font-size:1.2rem}
-  .fig-caja{margin-top:.7rem}
+.runner-pie .btn:not(.sec){flex:1}
+@media (min-width:56rem){
+  .r-cab{padding:.8rem 1.2rem .8rem 2rem}
+  .r-cuerpo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;align-items:center;max-width:82rem;margin:0 auto;padding:0 2rem}
+  .r-cuerpo.sin-figura{grid-template-columns:minmax(0,38rem);justify-content:center}
+  .fig-caja .fig{border-radius:1.4rem;max-height:calc(100vh - 15rem);aspect-ratio:auto;height:calc((100vw - 7rem)*.43)}
+  .fig-mandos{padding-left:0}
+  .r-texto{padding:1rem 0}
+  .r-texto h2{font-size:2rem}
+  .reloj{font-size:5.5rem}
+  .runner-pie{justify-content:flex-end;padding:1rem 2rem}
+  .runner-pie .btn:not(.sec){flex:0 0 14rem}
 }
-.runner-pie .paso{margin-left:auto;font-family:var(--mono);font-size:.78rem;color:var(--texto-tenue)}
-.runner .intro{color:var(--texto-suave);font-size:.94rem;margin:.9rem 0 0}
-.runner .intro ul{margin:.6rem 0 0;padding-left:1.15rem}
-.runner .intro li{margin:.3rem 0}
-.opcion{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+@media (hover:hover) and (pointer:fine){.r-cab button:hover,.fig-mandos button:not([aria-pressed=true]):hover{background:var(--linea)}}
 
-/* ---- impresión: papel blanco, tinta negra ---- */
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important}}
+
+/* ---- impresión: papel blanco, tinta negra. Salen el progreso y el plan ---- */
 @media print{
   :root{
-    --fondo:#fff;--fondo-2:#fff;--fondo-3:#fff;
-    --texto:#000;--texto-suave:#222;--texto-tenue:#555;
-    --acento:#b34e00;--linea:#bbb;--linea-fina:#ddd;--ok:#155724;--alerta:#8b0000;
+    --fondo:#fff;--fondo-2:#fff;--fondo-3:#eee;--texto:#000;--texto-suave:#222;--texto-tenue:#555;
+    --acento:#b34e00;--linea:#bbb;--ok:#155724;--alerta:#8b0000;
   }
-  body{background:#fff;color:#000;font-size:11pt}
+  html{color-scheme:light}
+  body{font-size:10.5pt}
   .hoja{max-width:none;padding:0}
-  .panel,.metrica{border:1px solid #bbb;background:#fff}
-  .no-imprimir,.acciones,.escala,.toggle,form{display:none !important}
-  .alarma{background:#fff}
-  table{font-size:9pt}
-  th,td{white-space:normal}
+  .no-imprimir,.acciones,.aviso{display:none !important}
+  #v-progreso,#v-plan{display:block !important}
+  .alarma{background:#fff;border:1px solid var(--alerta)}
+  .fig{background:#fff}
+  section,tr{break-inside:avoid}
 }
 </style>
 </head>
 <body>
 <div class="hoja">
-
-  <header class="cabecera">
-    <p class="kicker">Plan de cuello</p>
-    <h1>Fuerza, no estiramientos</h1>
-    <p class="sub" id="estado-cabecera">Cargá el primer día para empezar a medir.</p>
+  <header class="barra-sup no-imprimir">
+    <span class="marca"><img src="icono.svg" alt="">Cervicales</span>
+    <nav class="nav" id="nav" aria-label="Secciones">
+      <a href="#hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg>Hoy</a>
+      <a href="#ejercicios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.2" r="3.7"/><path d="M4.5 20c.4-4 3.3-6 7.5-6s7.1 2 7.5 6"/></svg>Ejercicios</a>
+      <a href="#progreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5l5.5 5 4-3 7.5 8.500M20.500 12v5h-5"/></svg>Progreso</a>
+      <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6h11M8.5 12h11M8.5 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Plan</a>
+    </nav>
   </header>
 
-  <!-- ===================== HOY: lo unico que hay que hacer ===================== -->
-  <section class="no-imprimir" aria-labelledby="t-hoy">
-    <h2 id="t-hoy" class="eyebrow">Hoy</h2>
-    <div class="hero">
-      <div class="hero-semana">
-        <svg class="tira" id="tira" viewBox="0 0 224 44" role="img"
-             aria-label="Sesiones de fuerza de los ultimos siete dias"></svg>
-        <p class="tira-pie" id="tira-pie"></p>
+  <!-- ===================== HOY ===================== -->
+  <main id="v-hoy" class="no-imprimir">
+    <div class="portada">
+      <div class="portada-txt">
+        <h1 id="hoy-titulo" tabindex="-1">Fuerza para tu cuello</h1>
+        <p class="sub" id="estado-cabecera"></p>
+        <button type="button" id="btn-sesion" class="btn grande">Empezar la sesión</button>
       </div>
-      <div class="hoy">
-        <button type="button" id="btn-sesion" class="acc acc-fuerte">
-          <span class="t">Empezar la sesión</span>
-          <span class="d" id="d-sesion">4 bloques. Al terminar queda registrada sola.</span>
-        </button>
-        <button type="button" id="btn-pausa" class="acc">
-          <span class="t">Pausa activa · 2 min</span>
-          <span class="d" id="d-pausa">Levantarte y 5 movimientos de cuello.</span>
-        </button>
+      <div class="portada-fig" id="portada-fig"></div>
+    </div>
+
+    <div class="semana">
+      <p class="tira-pie" id="tira-pie"></p>
+      <ol class="tira" id="tira" aria-label="Sesiones de fuerza de los últimos siete días"></ol>
+    </div>
+
+    <section class="bloque-v">
+      <h2>Además de la sesión</h2>
+      <div class="rutinas">
+        <button type="button" class="fila-rutina" id="btn-flexores"><i data-fig="ccf"></i>
+          <span><b>Flexores profundos</b><small>Todos los días, 2 veces. Dos minutos y medio.</small></span></button>
+        <button type="button" class="fila-rutina" id="btn-pausa"><i data-fig="retraccion"></i>
+          <span><b>Pausa activa</b><small id="d-pausa"></small></span></button>
+        <button type="button" class="fila-rutina" id="btn-estirar"><i data-fig="est-trapecio"></i>
+          <span><b>Estirar para aflojar</b><small>Para cuando el cuello está cargado. Unos 8 minutos.</small></span></button>
       </div>
       <div class="recordatorio">
-        <label for="sel-recordatorio">Recordarme la pausa cada</label>
+        <label for="sel-recordatorio">Recordarme la pausa</label>
         <select id="sel-recordatorio">
           <option value="0">nunca</option>
-          <option value="30">30 min</option>
-          <option value="45">45 min</option>
-          <option value="60">60 min</option>
+          <option value="30">cada 30 min</option>
+          <option value="45">cada 45 min</option>
+          <option value="60">cada 60 min</option>
         </select>
-        <span class="estado" id="estado-recordatorio"></span>
-        <span class="chico">solo con esta pestaña abierta</span>
+        <span class="chico" id="estado-recordatorio"></span>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===================== MÉTRICAS ===================== -->
-  <section aria-labelledby="t-metricas">
-    <h2 id="t-metricas" class="eyebrow">Cómo venís</h2>
-    <div class="metricas" id="metricas"></div>
-  </section>
+    <section class="bloque-v">
+      <form id="form" class="carga" autocomplete="off">
+        <div class="carga-cab">
+          <h2>Cómo estuvo el día</h2>
+          <input type="date" id="fecha" aria-label="Fecha" required>
+        </div>
+        <div class="carga-dos">
+          <div class="campo" role="group" aria-labelledby="l-dolor">
+            <span class="et" id="l-dolor">Dolor de cuello</span>
+            <div class="escala" id="esc-dolor"></div>
+            <div class="puntas"><span>nada</span><span>lo peor imaginable</span></div>
+          </div>
+          <div class="campo" role="group" aria-labelledby="l-sueno">
+            <span class="et" id="l-sueno">Cómo dormiste</span>
+            <div class="escala" id="esc-sueno"></div>
+            <div class="puntas"><span>pésimo</span><span>excelente</span></div>
+          </div>
+        </div>
+        <details class="mas" id="mas">
+          <summary>Sumar actividad, pausas, dolor de cabeza o una nota</summary>
+          <div class="mas-campos">
+            <div class="campo" role="group" aria-labelledby="l-fuerza">
+              <span class="et" id="l-fuerza">¿Hiciste la sesión de fuerza? <small>Se marca sola al terminarla.</small></span>
+              <div class="toggle" id="tg-fuerza">
+                <button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button>
+              </div>
+            </div>
+            <div class="campo" role="group" aria-labelledby="l-cefalea">
+              <span class="et" id="l-cefalea">¿Hubo dolor de cabeza?</span>
+              <div class="toggle" id="tg-cefalea">
+                <button type="button" data-v="1">Sí</button><button type="button" data-v="0">No</button>
+              </div>
+            </div>
+            <div class="campo">
+              <label class="et" for="actividad">Actividad física moderada <small>El objetivo es 150 por semana.</small></label>
+              <div class="con-unidad"><input type="number" id="actividad" min="0" max="600" step="5" inputmode="numeric" placeholder="0">minutos</div>
+            </div>
+            <div class="campo">
+              <label class="et" for="pausas">Pausas activas <small>Cada 20-30 min de juego.</small></label>
+              <div class="con-unidad"><input type="number" id="pausas" min="0" max="40" step="1" inputmode="numeric" placeholder="0">en el día</div>
+            </div>
+            <div class="campo ancho">
+              <label class="et" for="nota">Nota</label>
+              <textarea id="nota" placeholder="Qué pasó, qué molestó, qué ayudó"></textarea>
+            </div>
+          </div>
+        </details>
+        <div class="acciones">
+          <button class="btn" type="submit">Guardar el día</button>
+          <button class="btn sec" type="button" id="btn-borrar-dia">Borrar este día</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="bloque-v">
+      <details class="alarma plegable">
+        <summary>Señales de alarma: cuándo parar y consultar ya</summary>
+        <div><p>Del folleto de Guardia de University Hospitals Sussex (NHS): llamar al médico o volver a Guardia inmediatamente si aparece cualquiera de estas.</p>
+        <ul>
+        <li>Pérdida de control de la vejiga o del intestino</li>
+        <li>Hormigueo en <strong>ambos</strong> brazos o <strong>ambas</strong> piernas</li>
+        <li>Adormecimiento en la zona genital o anal</li>
+        <li>Debilidad muscular, falta de equilibrio o dificultad para caminar</li>
+        <li>Disfunción sexual</li>
+        <li>Hormigueo o brazo frío (NHS.uk)</li>
+        <li>Mareo que aparece <strong>siempre</strong> con un ejercicio: pararlo y consultar</li>
+      </ul></div>
+      </details>
+    </section>
+  </main>
+
+  <!-- ===================== EJERCICIOS ===================== -->
+  <main id="v-ejercicios" class="no-imprimir" hidden>
+    <div class="vista-titulo">
+      <h1 tabindex="-1">Ejercicios</h1>
+      <p class="sub">Tocá uno para verlo en grande, girarlo y leer cómo se hace.</p>
+      <p class="chico">En naranja, la zona que trabaja o se estira: es la ubicación anatómica aproximada,
+      para orientarte. DECISIÓN MÍA, no sale de los ensayos.</p>
+    </div>
+    <div id="galeria"></div>
+  </main>
+
+  <!-- ===================== PROGRESO ===================== -->
+  <main id="v-progreso" hidden>
+    <div class="vista-titulo"><h1 tabindex="-1" id="prog-titulo">Progreso</h1><p class="sub" id="prog-sub"></p></div>
+    <section>
+      <svg class="grafico" id="grafico" role="img" aria-label="Dolor diario en el tiempo"></svg>
+      <p class="leyenda" id="leyenda-grafico"></p>
+    </section>
+    <section class="bloque-v"><h2>Cómo venís</h2><div class="metricas" id="metricas"></div></section>
+    <section class="bloque-v"><h2>Del arranque a hoy</h2><div class="rev" id="rev"></div><div class="veredicto" id="veredicto"></div></section>
+    <section class="bloque-v"><h2>Cuándo mirar los números</h2><ul class="hitos" id="hitos"></ul></section>
+    <section class="bloque-v"><h2>Historial</h2>
+      <div class="tabla-wrap"><table id="tabla"><tbody></tbody></table></div>
+      <div class="acciones"><button class="btn sec chica" type="button" id="btn-todo" hidden></button></div>
+    </section>
+    <section class="bloque-v no-imprimir"><h2>Tus datos</h2>
+      <p class="sub" style="max-width:42rem">Viven solo en este navegador. Si limpiás sus datos o abrís la app
+      en otro aparato, no van a estar: el respaldo es la única copia que sobrevive a eso.</p>
+      <div class="acciones">
+        <button class="btn sec chica" type="button" id="btn-json">Guardar respaldo</button>
+        <button class="btn sec chica" type="button" id="btn-importar">Restaurar respaldo</button>
+        <button class="btn sec chica" type="button" id="btn-csv">Exportar planilla</button>
+        <button class="btn sec chica" type="button" id="btn-imprimir">Imprimir</button>
+        <input type="file" id="file-importar" accept="application/json,.json" hidden>
+      </div>
+    </section>
+  </main>
 
   <!-- ===================== PLAN ===================== -->
-  <section>
-    <h2 class="eyebrow">El plan</h2>
-    <details class="plan">
-      <summary>Abrir la rutina completa</summary>
-      <div class="plan-cuerpo">
-
-        <h3>La semana</h3>
+  <main id="v-plan" hidden>
+    <div class="vista-titulo"><h1 tabindex="-1">El plan</h1>
+      <p class="sub">Doce semanas de fuerza para el cuello. Los estiramientos son el cierre: solos no alcanzan.</p></div>
+    <div class="lectura">
+      <div class="alarma fija"><h2>Parar y consultar ya</h2><p>Del folleto de Guardia de University Hospitals Sussex (NHS): llamar al médico o volver a Guardia inmediatamente si aparece cualquiera de estas.</p>
+        <ul>
+        <li>Pérdida de control de la vejiga o del intestino</li>
+        <li>Hormigueo en <strong>ambos</strong> brazos o <strong>ambas</strong> piernas</li>
+        <li>Adormecimiento en la zona genital o anal</li>
+        <li>Debilidad muscular, falta de equilibrio o dificultad para caminar</li>
+        <li>Disfunción sexual</li>
+        <li>Hormigueo o brazo frío (NHS.uk)</li>
+        <li>Mareo que aparece <strong>siempre</strong> con un ejercicio: pararlo y consultar</li>
+      </ul></div>
+      <p>Esto no reemplaza a un profesional. La Chartered Society of Physiotherapy recomienda consultar a un fisioterapeuta antes de empezar cualquier rutina nueva.</p>
+      <section>
+        <h2>La semana</h2>
         <table>
           <tr><th>Qué</th><th>Cuánto</th></tr>
           <tr><td>Sesión de cuello</td><td>3 por semana, ~20 min</td></tr>
@@ -390,8 +539,9 @@ a{color:var(--acento)}
           <tr><td>Actividad moderada</td><td>150 min por semana — caminar cuenta</td></tr>
           <tr><td>Sueño</td><td>una sola almohada, baja y firme. No boca abajo</td></tr>
         </table>
-
-        <h3>La sesión — solo cuello, 4 bloques, en este orden</h3>
+      </section>
+      <section>
+        <h2>La sesión, en este orden</h2>
         <p><b>A · Flexores profundos.</b> Boca arriba, rodillas dobladas: cabeceo chico, como
         diciendo «sí», sin despegar la cabeza. 10 × 10 s. <em>Es el que mejor respaldo tiene para
         el cuello adelantado.</em></p>
@@ -405,13 +555,9 @@ a{color:var(--acento)}
         <p><b>Estirar para aflojar · ~8 min.</b> Trapecio, escalenos y mentón al pecho, 30 s × 3
         cada uno, y 5 retracciones. Lento, respirando, con los ojos cerrados. Es para cuando el
         cuello está cargado, no reemplaza a la fuerza.</p>
-
-        <h3>Todos los movimientos</h3>
-        <p class="chico">Arrastrá una figura para girarla. En naranja, la zona que trabaja o se estira:
-        es la ubicación anatómica aproximada, para orientarte — DECISIÓN MÍA, no sale de los ensayos.</p>
-        <div class="galeria" id="galeria"></div>
-
-        <h3>La progresión</h3>
+      </section>
+      <section>
+        <h2>La progresión</h2>
         <table>
           <tr><th>Semanas</th><th>Isométricos</th><th>Encogimientos</th></tr>
           <tr><td>1-2</td><td>suave, con la mano</td><td>sin peso o 1 kg</td></tr>
@@ -421,8 +567,9 @@ a{color:var(--acento)}
         </table>
         <p class="chico">Esta rampa no sale de ninguna fuente: es una decisión para poder empezar
         solo. El protocolo publicado son las semanas 5 en adelante.</p>
-
-        <h3>El puesto para jugar — configurar una vez</h3>
+      </section>
+      <section>
+        <h2>El puesto para jugar</h2>
         <ul>
           <li><b>No te hundas en la silla:</b> sentado desplomado, la cabeza se va adelante</li>
           <li>Pantalla a <b>50-100 cm</b> de los ojos</li>
@@ -435,8 +582,9 @@ a{color:var(--acento)}
         </ul>
         <p><b>Ninguna postura aguanta mucho rato.</b> Cambiar de posición seguido importa más que
         el ángulo exacto.</p>
-
-        <h3>Lo que no hay que hacer</h3>
+      </section>
+      <section>
+        <h2>Lo que no hay que hacer</h2>
         <ul>
           <li><b>Solo estiramientos</b> — es lo que la evidencia dice que no funciona</li>
           <li>Collar cervical blando, salvo indicación médica</li>
@@ -447,160 +595,19 @@ a{color:var(--acento)}
           <li>Manejar o andar en bici si no podés mover el cuello</li>
         </ul>
 
-        <p class="chico">Esto no reemplaza a un profesional. La Chartered Society of Physiotherapy
-        recomienda consultar a un fisioterapeuta antes de empezar cualquier rutina nueva. El
+        <p class="chico">El
         detalle completo, con la fuente de cada indicación, está en <code>contenido/plan.md</code>
         del repositorio.</p>
-
-      </div>
-    </details>
-  </section>
-
-  <!-- ===================== CARGA ===================== -->
-  <section class="no-imprimir">
-    <h2 class="eyebrow">Cargar el día</h2>
-    <div class="panel">
-      <form id="form" autocomplete="off">
-        <div class="campo">
-          <label class="et" for="fecha">Fecha</label>
-          <input type="date" id="fecha" required>
-        </div>
-
-        <div class="campo">
-          <label class="et">Dolor de cuello — 0 nada, 10 lo peor imaginable</label>
-          <div class="escala" id="esc-dolor"></div>
-        </div>
-
-        <div class="campo">
-          <label class="et">¿Hiciste la sesión de fuerza? — el objetivo es 3 por semana</label>
-          <div class="toggle" id="tg-fuerza">
-            <button type="button" data-v="1">Sí</button>
-            <button type="button" data-v="0">No</button>
-          </div>
-        </div>
-
-        <div class="campo">
-          <label class="et">Calidad del sueño de anoche — 1 pésima, 5 excelente</label>
-          <div class="escala" id="esc-sueno"></div>
-        </div>
-
-        <div class="campo">
-          <label class="et">Actividad física del día</label>
-          <div class="fila">
-            <input type="number" id="actividad" min="0" max="600" step="5" placeholder="0">
-            <span class="sub" style="margin:0">minutos de movimiento moderado — el objetivo semanal es 150</span>
-          </div>
-        </div>
-
-        <div class="campo">
-          <label class="et">Pausas activas que hiciste hoy</label>
-          <div class="fila">
-            <input type="number" id="pausas" min="0" max="40" step="1" placeholder="0">
-            <span class="sub" style="margin:0">levantarte y mover el cuello, cada 20-30 min de juego</span>
-          </div>
-        </div>
-
-        <div class="campo">
-          <label class="et">¿Hubo dolor de cabeza?</label>
-          <div class="toggle" id="tg-cefalea">
-            <button type="button" data-v="1">Sí</button>
-            <button type="button" data-v="0">No</button>
-          </div>
-        </div>
-
-        <div class="campo">
-          <label class="et" for="nota">Nota — opcional</label>
-          <textarea id="nota" placeholder="qué pasó, qué molestó, qué ayudó"></textarea>
-        </div>
-
-        <div class="acciones">
-          <button class="btn" type="submit">Guardar el día</button>
-          <button class="btn sec" type="button" id="btn-borrar-dia">Borrar este día</button>
-          <span class="aviso" id="aviso"></span>
-        </div>
-      </form>
+      </section>
+      
     </div>
-  </section>
-
-  <!-- ===================== GRÁFICO ===================== -->
-  <section>
-    <h2 class="eyebrow">Dolor en el tiempo</h2>
-    <div class="panel">
-      <svg class="grafico" id="grafico" viewBox="0 0 720 150" preserveAspectRatio="none" role="img" aria-label="Dolor diario en el tiempo"></svg>
-      <p class="leyenda" id="leyenda-grafico"></p>
-    </div>
-  </section>
-
-  <!-- ===================== REVISIÓN ===================== -->
-  <section>
-    <h2 class="eyebrow">Revisión</h2>
-    <div class="panel">
-      <div class="rev" id="rev"></div>
-      <div class="veredicto" id="veredicto"></div>
-    </div>
-  </section>
-
-  <!-- ===================== HITOS ===================== -->
-  <section>
-    <h2 class="eyebrow">Cuándo mirar los números</h2>
-    <div class="panel">
-      <ul class="hitos" id="hitos"></ul>
-      <p class="leyenda" style="margin-top:1rem">
-        Semana 6: St George's NHS dice que si no mejoró en 6 semanas hay que hablar con un
-        profesional. Semana 12: la mayoría de los casos se resuelve dentro de las 12 semanas.
-        Mes 12: es el horizonte del ensayo del que sale la dosis del plan.
-      </p>
-    </div>
-  </section>
-
-  <!-- ===================== HISTORIAL ===================== -->
-  <section>
-    <h2 class="eyebrow">Historial</h2>
-    <div class="panel">
-      <div class="tabla-wrap"><table id="tabla"><tbody></tbody></table></div>
-      <div class="acciones no-imprimir">
-        <button class="btn sec" type="button" id="btn-csv">Exportar CSV</button>
-        <button class="btn sec" type="button" id="btn-json">Respaldo JSON</button>
-        <button class="btn sec" type="button" id="btn-importar">Restaurar respaldo</button>
-        <button class="btn sec" type="button" id="btn-imprimir">Imprimir</button>
-        <input type="file" id="file-importar" accept="application/json,.json" hidden>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== ALARMA ===================== -->
-  <section>
-    <div class="alarma">
-      <h2>Parar y consultar ya</h2>
-      <p class="sub" style="color:var(--texto-suave);margin-top:.4rem">
-        Del folleto de Guardia de University Hospitals Sussex (NHS): llamar al médico o volver a
-        Guardia inmediatamente si aparece cualquiera de estas.
-      </p>
-      <ul>
-        <li>Pérdida de control de la vejiga o del intestino</li>
-        <li>Hormigueo en <strong>ambos</strong> brazos o <strong>ambas</strong> piernas</li>
-        <li>Adormecimiento en la zona genital o anal</li>
-        <li>Debilidad muscular, falta de equilibrio o dificultad para caminar</li>
-        <li>Disfunción sexual</li>
-        <li>Hormigueo o brazo frío (NHS.uk)</li>
-        <li>Mareo que aparece <strong>siempre</strong> con un ejercicio: pararlo y consultar</li>
-      </ul>
-    </div>
-  </section>
-
-  <p class="nota-pie">
-    El plan al que corresponde este registro está en <code>contenido/plan.md</code>, con la fuente
-    de cada indicación. Los datos viven en el <code>localStorage</code> de este navegador: si
-    limpiás los datos del navegador o abrís el archivo desde otra computadora, no van a estar.
-    El respaldo JSON es la única copia que sobrevive a eso.
-  </p>
-
+  </main>
 </div>
+<p class="aviso no-imprimir" id="aviso" role="status"></p>
 
 <!-- ===================== AVISO DE PAUSA ===================== -->
 <div class="aviso-pausa no-imprimir" id="aviso-pausa" data-abierto="no" role="alert">
-  <span>Pasaron <b id="aviso-min">45</b> minutos — tocaría una pausa activa.</span>
-  <span class="ml"></span>
+  <span>Pasaron <b id="aviso-min">45</b> minutos. Toca una pausa activa.</span>
   <button type="button" id="aviso-hacer">Hacerla ahora</button>
   <button type="button" class="fantasma" id="aviso-luego">Más tarde</button>
 </div>
@@ -609,31 +616,37 @@ a{color:var(--acento)}
 <div class="runner no-imprimir" id="runner" data-abierto="no" role="dialog" aria-modal="true" aria-labelledby="r-titulo">
   <div class="runner-caja">
     <div class="barra"><i id="r-barra"></i></div>
-    <p class="bloque" id="r-bloque"></p>
-    <h3 id="r-titulo"></h3>
-    <div class="fig-caja" id="r-fig"></div>
-    <div class="fig-mandos" id="r-mandos" hidden>
-      <span id="r-vistas" style="display:contents">
-        <button type="button" data-ver="0">Frente</button>
-        <button type="button" data-ver="90">Perfil</button>
-        <button type="button" data-ver="180">Atrás</button>
-      </span>
-      <button type="button" id="r-pausa-fig" aria-pressed="false">Pausar</button>
-      <span class="pista">arrastrá para girar</span>
+    <div class="r-cab">
+      <span id="r-bloque"></span><span class="paso" id="r-paso"></span>
+      <button type="button" id="r-salir" aria-label="Salir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <p class="dosis" id="r-dosis"></p>
-    <div id="r-reloj-wrap" hidden><p class="reloj" id="r-reloj">0:00</p></div>
-    <p class="como" id="r-como"></p>
-    <div id="r-intro"></div>
-    <p class="cuidado" id="r-cuidado"></p>
-    <details class="fuente" id="r-fuente"><summary>De dónde sale</summary>
-      <p class="origen" id="r-origen"></p>
-    </details>
+    <div class="r-cuerpo" id="r-cuerpo">
+      <div id="r-visual">
+        <div class="fig-caja" id="r-fig"></div>
+        <div class="fig-mandos" id="r-mandos" hidden>
+          <span id="r-vistas" style="display:contents">
+            <button type="button" data-ver="0">Frente</button>
+            <button type="button" data-ver="90">Perfil</button>
+            <button type="button" data-ver="180">Atrás</button>
+          </span>
+          <button type="button" id="r-pausa-fig" aria-pressed="false">Pausar</button>
+        </div>
+      </div>
+      <div class="r-texto">
+        <h2 id="r-titulo"></h2>
+        <p class="dosis" id="r-dosis"></p>
+        <div id="r-reloj-wrap" hidden><p class="reloj" id="r-reloj">0:00</p></div>
+        <p class="como" id="r-como"></p>
+        <div id="r-intro"></div>
+        <p class="cuidado" id="r-cuidado"></p>
+        <details class="fuente" id="r-fuente"><summary>De dónde sale</summary>
+          <p class="origen" id="r-origen"></p>
+        </details>
+      </div>
+    </div>
     <div class="runner-pie">
-      <button class="btn" type="button" id="r-siguiente">Listo</button>
       <button class="btn sec" type="button" id="r-atras">Atrás</button>
-      <button class="btn sec" type="button" id="r-salir">Salir</button>
-      <span class="paso" id="r-paso"></span>
+      <button class="btn" type="button" id="r-siguiente">Listo</button>
     </div>
   </div>
 </div>
@@ -641,6 +654,14 @@ a{color:var(--acento)}
 <!-- la persona 3D: datos del cuerpo y motor. Van aparte para no cargar este archivo. -->
 <script src="modelo.js"></script>
 <script src="cuerpo3d.js"></script>
+<script>
+// si las figuras no llegaron a cargar (conexion cortada), la app sigue andando sin ellas
+if(typeof FIG !== "function"){
+  window.FIG = function(){ return ""; };
+  FIG.tieneVistas = FIG.conRitmo = function(){ return false; };
+  FIG.reloj = FIG.pausar = FIG.ver = function(){};
+}
+</script>
 <script>
 (function(){
   "use strict";
@@ -680,6 +701,7 @@ a{color:var(--acento)}
   function diasEntre(a, b){
     return Math.round((aFecha(b) - aFecha(a)) / 86400000);
   }
+  var DIAS = ["dom","lun","mar","mié","jue","vie","sáb"];
   function corto(iso){
     var p = iso.split("-");
     return p[2] + "/" + p[1];
@@ -890,34 +912,34 @@ a{color:var(--acento)}
     if(r.adherencia === null){
       m.push(tarjeta("—", "Adherencia", "Cargá el primer día para empezar a medir.", true));
     }else{
-      var pieAdh = r.sesiones + " sesiones en " + un(r.semanas) + " semanas · " +
+      var pieAdh = r.sesiones + " sesiones en " + un(r.semanas) + " semanas, " +
                    un(r.sesionesPorSemana) + " por semana. En el ensayo del que sale la dosis " +
                    "la gente hizo 1,9 y funcionó igual.";
-      m.push(tarjeta(r.adherencia + "%", "Adherencia a la fuerza", pieAdh, r.adherencia < 50));
+      m.push(tarjeta(r.adherencia + "%", "Adherencia, desde el inicio", pieAdh, r.adherencia < 50));
     }
 
     if(r.dolorUlt7 === null){
-      m.push(tarjeta("—", "Dolor · últimos 7 días", "Sin datos de dolor esta semana.", true));
+      m.push(tarjeta("—", "Dolor, últimos 7 días", "Sin datos de dolor esta semana.", true));
     }else{
       var pieDolor = "Promedio de " + un(r.dolorUlt7) + " sobre 10.";
       if(r.dolorPrimeras7 !== null){
         var dif = r.dolorPrimeras7 - r.dolorUlt7;
-        pieDolor += " Al principio era " + un(r.dolorPrimeras7) + " — " +
+        pieDolor += " Al principio era " + un(r.dolorPrimeras7) + ": " +
           (Math.abs(dif) < 0.25 ? "igual" : (dif > 0 ? "bajó " + un(dif) : "subió " + un(-dif))) + ".";
       }
-      m.push(tarjeta(un(r.dolorUlt7), "Dolor · últimos 7 días", pieDolor, false));
+      m.push(tarjeta(un(r.dolorUlt7), "Dolor, últimos 7 días", pieDolor, false));
     }
 
     m.push(tarjeta(
       r.sueno7 === null ? "—" : un(r.sueno7),
-      "Sueño · últimos 7 días",
+      "Sueño, últimos 7 días",
       r.sueno7 === null ? "Sin datos." : "Sobre 5. Es uno de los dos predictores de dolor futuro.",
       r.sueno7 === null
     ));
 
     m.push(tarjeta(
-      r.minutos7 === null ? "—" : String(r.minutos7),
-      "Minutos · últimos 7 días",
+      r.minutos7 === null ? "—" : r.minutos7 + " min",
+      "Actividad, últimos 7 días",
       r.minutos7 === null ? "Sin datos." :
         (r.minutos7 >= OBJETIVO_MINUTOS ? "Objetivo de 150 cumplido." :
          "Faltan " + (OBJETIVO_MINUTOS - r.minutos7) + " para los 150 semanales."),
@@ -929,15 +951,15 @@ a{color:var(--acento)}
 
     m.push(tarjeta(
       r.cefalea7 === null ? "—" : String(r.cefalea7),
-      "Días con cefalea · 7 días",
+      "Días con dolor de cabeza, últimos 7 días",
       "Es el desenlace principal del ensayo de cefalea cervicogénica.",
       !r.cefalea7));
 
     cont.innerHTML = m.join("");
   }
   function tarjeta(n, et, pie, tenue){
-    return '<div class="metrica"><div class="n' + (tenue?' tenue':'') + '">' + esc(n) +
-           '</div><div class="et">' + esc(et) + '</div><div class="pie">' + esc(pie) + '</div></div>';
+    return '<div class="metrica"><div class="et">' + esc(et) + '</div><div class="n' + (tenue ? ' tenue' : '') + '">' + esc(n) +
+           '</div><div class="pie">' + esc(pie) + '</div></div>';
   }
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -949,50 +971,41 @@ a{color:var(--acento)}
     var ley = document.getElementById("leyenda-grafico");
     var fs = fechasOrdenadas().filter(function(f){ return typeof datos[f].dolor === "number"; });
 
+    var W = svg.clientWidth || 720, H = svg.clientHeight || 208;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    function txt(x, y, t, ancla, color, peso){
+      return '<text x="' + x + '" y="' + y + '" text-anchor="' + (ancla || "start") + '" fill="var(--' + (color || "texto-tenue") +
+             ')" font-size="13" font-weight="' + (peso || 400) + '">' + esc(t) + '</text>';
+    }
     if(fs.length < 2){
-      svg.innerHTML = '<text x="360" y="78" text-anchor="middle" fill="#8a8a8a" ' +
-        'font-family="Inter,sans-serif" font-size="13">Cargá al menos dos días con dolor para ver la curva</text>';
+      svg.innerHTML = txt(W/2, H/2, "Con dos días de dolor cargados aparece la curva", "middle");
       ley.textContent = "";
       return;
     }
-
-    var W = 720, H = 150, mL = 26, mR = 8, mT = 12, mB = 20;
-    var ancho = W - mL - mR, alto = H - mT - mB;
-    var n = fs.length;
-    var x = function(i){ return mL + (n === 1 ? ancho/2 : (i/(n-1)) * ancho); };
-    var y = function(v){ return mT + alto - (v/10) * alto; };
-
-    var partes = [];
-    // grilla
-    [0,5,10].forEach(function(v){
-      partes.push('<line x1="'+mL+'" y1="'+y(v)+'" x2="'+(W-mR)+'" y2="'+y(v)+
-                  '" stroke="#262626" stroke-width="1"/>');
-      partes.push('<text x="'+(mL-6)+'" y="'+(y(v)+4)+'" text-anchor="end" fill="#8a8a8a" ' +
-                  'font-family="IBM Plex Mono,monospace" font-size="10">'+v+'</text>');
+    var mL = 24, mR = 34, mT = 10, mB = 44, alto = H - mT - mB, ancho = W - mL - mR;
+    var t0 = fs[0], ult = fs[fs.length-1], dias = diasEntre(t0, ult) || 1, piso = mT + alto;
+    var x = function(f){ return +(mL + diasEntre(t0, f)/dias*ancho).toFixed(1); };
+    var y = function(v){ return +(piso - v/10*alto).toFixed(1); };
+    var p = [0,5,10].map(function(v){
+      return '<line x1="' + mL + '" x2="' + (W-mR) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--linea)"/>' + txt(0, y(v)+4, v);
     });
-    // línea
-    var d = "";
-    for(var i=0;i<n;i++){
-      d += (i===0 ? "M" : "L") + x(i).toFixed(1) + " " + y(datos[fs[i]].dolor).toFixed(1) + " ";
-    }
-    partes.push('<path d="'+d.trim()+'" fill="none" stroke="#ff7a00" stroke-width="2" ' +
-                'stroke-linejoin="round" stroke-linecap="round"/>');
-    // puntos: relleno si ese día hubo sesión de fuerza
-    for(i=0;i<n;i++){
-      var hubo = datos[fs[i]].fuerza === 1;
-      partes.push('<circle cx="'+x(i).toFixed(1)+'" cy="'+y(datos[fs[i]].dolor).toFixed(1)+
-                  '" r="'+(hubo?3.5:2.5)+'" fill="'+(hubo?"#ff7a00":"#0a0a0a")+
-                  '" stroke="#ff7a00" stroke-width="1.5"><title>'+esc(fs[i])+': dolor '+
-                  datos[fs[i]].dolor+(hubo?" · con sesión":"")+'</title></circle>');
-    }
-    // etiquetas de fecha
-    partes.push('<text x="'+mL+'" y="'+(H-5)+'" fill="#8a8a8a" font-family="IBM Plex Mono,monospace" ' +
-                'font-size="10">'+esc(corto(fs[0]))+'</text>');
-    partes.push('<text x="'+(W-mR)+'" y="'+(H-5)+'" text-anchor="end" fill="#8a8a8a" ' +
-                'font-family="IBM Plex Mono,monospace" font-size="10">'+esc(corto(fs[n-1]))+'</text>');
-
-    svg.innerHTML = partes.join("");
-    ley.textContent = "Punto lleno = ese día hiciste la sesión de fuerza. " + n + " días con dolor registrado.";
+    // abajo de la curva, una marca por cada dia con sesion de fuerza
+    fechasOrdenadas().forEach(function(f){
+      if(datos[f].fuerza === 1 && f >= t0 && f <= ult)
+        p.push('<rect x="' + (x(f)-2) + '" y="' + (piso+8) + '" width="4" height="10" rx="2" fill="var(--texto-tenue)"/>');
+    });
+    p.push('<path d="' + fs.map(function(f, i){ return (i ? "L" : "M") + x(f) + " " + y(datos[f].dolor); }).join("") +
+           '" fill="none" stroke="var(--acento)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
+    var v = datos[ult].dolor;
+    p.push('<circle cx="' + x(ult) + '" cy="' + y(v) + '" r="5" fill="var(--acento)" stroke="var(--fondo)" stroke-width="2"/>');
+    p.push(txt(x(ult)+11, y(v)+5, v, "start", "texto", 700));
+    fs.forEach(function(f){
+      p.push('<circle cx="' + x(f) + '" cy="' + y(datos[f].dolor) + '" r="9" fill="transparent"><title>' + corto(f) + ": dolor " + datos[f].dolor +
+             (datos[f].fuerza === 1 ? ", con sesión" : "") + '</title></circle>');
+    });
+    p.push(txt(mL, H-6, corto(t0)) + txt(W-mR, H-6, corto(ult), "end"));
+    svg.innerHTML = p.join("");
+    ley.textContent = "Dolor de 0 a 10. Cada marca de abajo es un día con sesión de fuerza.";
   }
 
   // ---------- hitos ----------
@@ -1003,21 +1016,23 @@ a{color:var(--acento)}
       return;
     }
     var hs = [
-      {d:42,  t:"Semana 6 — revisar si el dolor bajó. Si no, hablar con un profesional (St George's NHS)."},
-      {d:84,  t:"Semana 12 — fin del período de instalación del hábito. La mayoría de los casos se resuelve acá (St George's NHS)."},
-      {d:365, t:"Mes 12 — horizonte del ensayo del que sale la dosis del plan (JAMA 2003)."}
+      {d:42,  n:"Semana 6", t:"Si el dolor no bajó, hablar con un profesional (St George's NHS)."},
+      {d:84,  n:"Semana 12", t:"La mayoría de los casos se resuelve dentro de este plazo (St George's NHS)."},
+      {d:365, n:"Mes 12", t:"Es el horizonte del ensayo del que sale la dosis del plan (JAMA 2003)."}
     ];
     var hoy = hoyISO();
     ul.innerHTML = hs.map(function(h){
       var fecha = sumarDias(r.inicio, h.d);
       var faltan = diasEntre(hoy, fecha);
-      var cuando = faltan > 0 ? ("en " + faltan + " d") : (faltan === 0 ? "hoy" : "pasó");
+      var cuando = faltan > 0 ? ("En " + faltan + (faltan === 1 ? " día" : " días") + ", el " + corto(fecha)) : (faltan === 0 ? "Hoy" : "Pasó el " + corto(fecha));
       return '<li class="' + (faltan < 0 ? "pasado" : "") + '"><span class="cuando">' +
-             esc(cuando) + '</span><span>' + esc(fecha) + ' — ' + esc(h.t) + '</span></li>';
+             esc(h.n) + '</span><span>' + esc(cuando) + '<small>' + esc(h.t) + '</small></span></li>';
     }).join("");
   }
 
   // ---------- tabla ----------
+  var verTodo = false;
+  document.getElementById("btn-todo").addEventListener("click", function(){ verTodo = !verTodo; pintarTabla(); });
   function pintarTabla(){
     var tb = document.querySelector("#tabla tbody");
     var fs = fechasOrdenadas().reverse();
@@ -1026,11 +1041,15 @@ a{color:var(--acento)}
       return;
     }
     var filas = ['<tr><th>Fecha</th><th>Dolor</th><th>Fuerza</th><th>Sueño</th>' +
-                 '<th>Min.</th><th>Pausas</th><th>Cefalea</th><th>Nota</th></tr>'];
-    for(var i=0;i<fs.length;i++){
+                 '<th>Minutos</th><th>Pausas</th><th>Cabeza</th><th>Nota</th></tr>'];
+    // 14 dias a la vista; el resto, a pedido
+    var todo = document.getElementById("btn-todo"), hasta = verTodo ? fs.length : Math.min(14, fs.length);
+    todo.hidden = fs.length <= 14;
+    todo.textContent = verTodo ? "Ver solo los últimos 14" : "Ver los " + fs.length + " días";
+    for(var i=0;i<hasta;i++){
       var e = datos[fs[i]];
       filas.push('<tr>' +
-        '<td class="num">' + esc(fs[i]) + '</td>' +
+        '<td class="num">' + DIAS[aFecha(fs[i]).getDay()] + " " + esc(corto(fs[i])) + '</td>' +
         '<td class="num">' + (typeof e.dolor === "number" ? e.dolor : "—") + '</td>' +
         '<td class="' + (e.fuerza === 1 ? "si" : "no") + '">' +
           (e.fuerza === 1 ? "sí" : (e.fuerza === 0 ? "no" : "—")) + '</td>' +
@@ -1111,6 +1130,9 @@ a{color:var(--acento)}
   });
 
   document.getElementById("btn-imprimir").addEventListener("click", function(){ window.print(); });
+  // en papel sale el historial entero
+  window.addEventListener("beforeprint", function(){ verTodo = true; pintarTabla(); });
+  window.addEventListener("afterprint", function(){ verTodo = false; pintarTabla(); });
 
   // =========================================================================
   // SESIÓN GUIADA Y PAUSA ACTIVA
@@ -1144,7 +1166,15 @@ a{color:var(--acento)}
     return Math.floor(diasEntre(inicio, hoyISO()) / 7) + 1;
   }
 
-  function pasoIntro(sem, carga){
+  var RUTINAS = {
+    banda:{n:"Fuerza con banda", t:"unos 20 min", fig:"iso-flexion"},
+    mano:{n:"Fuerza con la mano", t:"unos 30 min", fig:"iso-lateral"},
+    resistencia:{n:"Resistencia", t:"unos 15 min", fig:"elev-supino"},
+    corta:{n:"Flexores profundos", t:"2 min y medio", fig:"ccf"},
+    estirar:{n:"Estirar para aflojar", t:"unos 8 min", fig:"est-trapecio"}
+  };
+  // La primera pantalla: las tres reglas y que rutina. Elegir una muestra su figura y su largo.
+  function pasoIntro(sem, carga, modo){
     var aviso = carga.rampa
       ? "<p class=\"origen\">Estás en la semana " + sem + ". La carga de estas primeras semanas " +
         "es una rampa que armé yo para llegar al protocolo sin lastimarte — no sale de ninguna " +
@@ -1154,19 +1184,18 @@ a{color:var(--acento)}
       bloque: "Antes de empezar",
       titulo: "Tres reglas",
       dosis: "",
+      fig: RUTINAS[modo].fig,
+      sig: "Empezar",
       intro: "<div class=\"intro\"><ul>" +
         "<li>Si un ejercicio <strong>empeora</strong> el dolor, se para.</li>" +
         "<li>Si aparece <strong>mareo</strong>, se para y se consulta.</li>" +
         "<li>Esfuerzo firme, <strong>nunca dolor</strong>. La última repetición tiene que costar.</li>" +
-        "</ul></div>" + aviso +
-        "<p class=\"como\" style=\"margin-top:1.1rem\">¿Qué sesión hacés hoy?</p>" +
-        "<div class=\"opcion\">" +
-        "<button class=\"btn\" type=\"button\" data-modo=\"banda\">Cuello · con banda<br><small>~20 min</small></button>" +
-        "<button class=\"btn sec\" type=\"button\" data-modo=\"mano\">Cuello · con la mano<br><small>~30 min</small></button>" +
-        "<button class=\"btn sec\" type=\"button\" data-modo=\"resistencia\">Resistencia<br><small>~15 min</small></button>" +
-        "<button class=\"btn sec\" type=\"button\" data-modo=\"corta\">Diaria · flexores<br><small>2 min y medio</small></button>" +
-        "<button class=\"btn sec\" type=\"button\" data-modo=\"estirar\">Estirar para aflojar<br><small>~8 min</small></button>" +
-        "</div>",
+        "</ul></div>" +
+        "<div class=\"ops\" role=\"group\" aria-label=\"Qué sesión hacés hoy\">" +
+        Object.keys(RUTINAS).map(function(k){
+          return "<button class=\"op\" type=\"button\" data-modo=\"" + k + "\" aria-pressed=\"" + (k === modo) + "\">" +
+                 RUTINAS[k].n + "<small>" + RUTINAS[k].t + "</small></button>";
+        }).join("") + "</div>" + aviso,
       origen: "La regla de parar sale de la Chartered Society of Physiotherapy y de F1/F3. " +
               "Solo ejercicios de cuello desde el 17/12/2026. Las duraciones son una cuenta mía, " +
               "no están publicadas. Los dos brazos del ensayo de Ylinen funcionaron igual a los " +
@@ -1182,7 +1211,7 @@ a{color:var(--acento)}
     var pasos = [];
     for(var i=1;i<=10;i++){
       pasos.push({
-        bloque: bloque || "Bloque A · Flexores profundos",
+        bloque: bloque || "Bloque A: Flexores profundos",
         titulo: "Flexión cráneo-cervical",
         fig: "ccf",
         dosis: "repetición " + i + " de 10 · 10 s sosteniendo",
@@ -1209,7 +1238,7 @@ a{color:var(--acento)}
            "al frente sin tirar el cuello hacia atrás, sostené un instante y bajá."}
       ].map(function(e){
         return {
-          bloque: "Bloque B · Fuerza de cuello (resistencia)",
+          bloque: "Bloque B: Fuerza de cuello (resistencia)",
           titulo: "Elevación de cabeza — " + e.p,
           fig: e.f,
           dosis: "3 series × 20 repeticiones",
@@ -1229,7 +1258,7 @@ a{color:var(--acento)}
       ["derecho","izquierdo"].forEach(function(lado){
         for(var i=1;i<=5;i++){
           pasos.push({
-            bloque: "Bloque B · Fuerza de cuello",
+            bloque: "Bloque B: Fuerza de cuello",
             titulo: "Isométrico lateral — lado " + lado,
             fig: lado === "derecho" ? "iso-lateral-der" : "iso-lateral",
             dosis: "60 segundos · serie " + i + " de 5",
@@ -1249,7 +1278,7 @@ a{color:var(--acento)}
         {d:"lateral izquierda", f:"iso-lateral", c:"Banda o mano en el costado izquierdo. Empujá y resistí."}
       ].map(function(e){
         return {
-          bloque: "Bloque B · Fuerza de cuello",
+          bloque: "Bloque B: Fuerza de cuello",
           titulo: "Isométrico de cuello — " + e.d,
           fig: e.f,
           dosis: "1 serie × 15 repeticiones",
@@ -1264,7 +1293,7 @@ a{color:var(--acento)}
     // Extensores profundos: 3 series de 10 x 10 s con 30 s entre series.
     for(var s=1;s<=3;s++){
       pasos.push({
-        bloque: "Bloque B · Fuerza de cuello",
+        bloque: "Bloque B: Fuerza de cuello",
         titulo: "Isométrico de extensores profundos",
         fig: "ext-c2",
         dosis: "serie " + s + " de 3 · 10 repeticiones de 10 s",
@@ -1279,7 +1308,7 @@ a{color:var(--acento)}
         origen: FUENTE_EXT
       });
       if(s < 3) pasos.push({
-        bloque: "Bloque B · Fuerza de cuello",
+        bloque: "Bloque B: Fuerza de cuello",
         titulo: "Descanso",
         dosis: "30 segundos",
         seg: 30,
@@ -1293,7 +1322,7 @@ a{color:var(--acento)}
   function bloqueC(carga, modo){
     var esRes = (modo === "resistencia");
     return [{
-      bloque: "Bloque C · Trapecio superior",
+      bloque: "Bloque C: Trapecio superior",
       titulo: "Encogimientos de hombros",
       fig: "encogimientos",
       dosis: (esRes ? "3 series × 20 repeticiones · " : "15 repeticiones · ") + carga.peso,
@@ -1324,7 +1353,7 @@ a{color:var(--acento)}
        cu:"No tires de la cabeza con la mano.", f:FUENTE_F3}
     ].map(function(e){
       return {
-        bloque: "Bloque D · Estiramientos",
+        bloque: "Bloque D: Estiramientos",
         titulo: e.n,
         fig: e.fg,
         dosis: "30 s × 3 por lado, alternando",
@@ -1510,6 +1539,8 @@ a{color:var(--acento)}
       elPausaFig.textContent = "Pausar";
     }
     elFig.hidden = !elFig.innerHTML;
+    document.getElementById("r-visual").hidden = elFig.hidden;
+    document.getElementById("r-cuerpo").classList.toggle("sin-figura", elFig.hidden);
     elMandos.hidden = !cv;
     if(!cv) return;
     document.getElementById("r-vistas").style.display = FIG.tieneVistas(p.fig) ? "contents" : "none";
@@ -1528,14 +1559,14 @@ a{color:var(--acento)}
     }else FIG.ver(cv, +b.getAttribute("data-ver"));
   });
 
-  function pintarPaso(){
+  function pintarPaso(quieto){
     var p = R.pasos[R.i];
     pararTimer();
 
     elBloque.textContent = p.bloque || "";
     elTitulo.textContent = p.titulo || "";
     pintarFigura(p);
-    elR.firstElementChild.scrollTop = 0;     // lo primero que se ve es la figura
+    if(!quieto) elR.firstElementChild.scrollTop = 0;     // lo primero que se ve es la figura
     elDosis.textContent = p.dosis || "";
     elDosis.hidden = !p.dosis;
     elComo.innerHTML = p.como || "";
@@ -1557,11 +1588,11 @@ a{color:var(--acento)}
     elFuente.hidden = !p.origen;
     elFuente.open = false;
 
-    elBarra.style.transform = "scaleX(" + (R.i / (R.pasos.length - 1)) + ")";
-    elPasoN.textContent = (R.i + 1) + " / " + R.pasos.length;
+    elBarra.style.transform = "scaleX(" + (R.pasos.length > 1 ? R.i / (R.pasos.length - 1) : 1) + ")";
+    elPasoN.textContent = R.pasos.length > 1 ? (R.i + 1) + " de " + R.pasos.length : "";
     elAtras.disabled = (R.i === 0);
-    elAtras.style.visibility = (R.i === 0) ? "hidden" : "visible";
-    elSiguiente.textContent = p.fin ? "Guardar y cerrar" : "Listo";
+    elAtras.hidden = (R.i === 0);
+    elSiguiente.textContent = p.sig || (p.fin === "aparte" ? "Cerrar" : p.fin ? "Guardar y cerrar" : p.seg ? "Saltar" : "Listo");
 
     if(p.seg){ arrancarTimer(p.seg); }
     else { elRelojWrap.hidden = true; }
@@ -1571,8 +1602,10 @@ a{color:var(--acento)}
     for(var k=0;k<opts.length;k++){
       (function(b){
         b.addEventListener("click", function(){
-          R.pasos = [R.pasos[0]].concat(armarSesion(b.getAttribute("data-modo")));
-          avanzar();
+          var modo = b.getAttribute("data-modo");
+          prepararSesion(modo);
+          pintarPaso(true);
+          elIntro.querySelector('[data-modo="' + modo + '"]').focus({preventScroll:true});
         });
       })(opts[k]);
     }
@@ -1588,10 +1621,11 @@ a{color:var(--acento)}
     if(R.i > 0){ R.i--; pintarPaso(); }
   }
   function terminar(tipo){
+    if(tipo === "ver"){ cerrarRunner(); return; }
     if(tipo === "aparte"){
       // diaria de flexores y estirar: no son la sesión de 3 por semana
       cerrarRunner();
-      aviso.textContent = "Hecho.";
+      aviso.textContent = "Listo, terminaste.";
       setTimeout(function(){ aviso.textContent = ""; }, 3000);
       return;
     }
@@ -1609,13 +1643,19 @@ a{color:var(--acento)}
   }
   function abrirRunner(pasos, tipo){
     R.pasos = pasos; R.i = 0; R.tipo = tipo;
+    R.volver = document.activeElement;
     elR.setAttribute("data-abierto","si");
+    document.documentElement.style.overflow = "hidden";
     pintarPaso();
     elSiguiente.focus({preventScroll:true});
   }
   function cerrarRunner(){
+    if(elR.getAttribute("data-abierto") !== "si") return;
     pararTimer();
     elR.setAttribute("data-abierto","no");
+    document.documentElement.style.overflow = "";
+    elFig.innerHTML = "";
+    if(R.volver && R.volver.focus) R.volver.focus({preventScroll:true});
   }
 
   elSiguiente.addEventListener("click", avanzar);
@@ -1633,34 +1673,42 @@ a{color:var(--acento)}
     else if(ev.key === "ArrowRight"){ avanzar(); }
   });
 
-  document.getElementById("btn-sesion").addEventListener("click", function(){
-    var r = calcular();
-    var carga = cargaDeSemana(semanaActual(r.inicio));
-    abrirRunner([pasoIntro(semanaActual(r.inicio), carga)].concat(armarSesion("banda")), "fuerza");
-  });
+  function prepararSesion(modo){
+    var sem = semanaActual(calcular().inicio);
+    R.pasos = [pasoIntro(sem, cargaDeSemana(sem), modo)].concat(armarSesion(modo));
+  }
+  function abrirSesion(modo){ prepararSesion(modo); abrirRunner(R.pasos, "fuerza"); }
+  document.getElementById("btn-sesion").addEventListener("click", function(){ abrirSesion("banda"); });
+  document.getElementById("btn-flexores").addEventListener("click", function(){ abrirSesion("corta"); });
+  document.getElementById("btn-estirar").addEventListener("click", function(){ abrirSesion("estirar"); });
   document.getElementById("btn-pausa").addEventListener("click", function(){
     abrirRunner(PAUSA.slice(), "pausa");
   });
 
   function pintarHoy(){
     var e = datos[hoyISO()] || {};
-    var bS = document.getElementById("btn-sesion");
-    var dS = document.getElementById("d-sesion");
-    var dP = document.getElementById("d-pausa");
-    var r = calcular();
-    var sem = semanaActual(r.inicio);
-    var carga = cargaDeSemana(sem);
-
-    bS.disabled = false;
+    var r = calcular(), carga = cargaDeSemana(semanaActual(r.inicio)), hechas = 0;
+    for(var i=0;i<7;i++) if((datos[sumarDias(hoyISO(), -i)] || {}).fuerza === 1) hechas++;
+    var tit = document.getElementById("hoy-titulo"), bot = document.getElementById("btn-sesion");
+    var sub = document.getElementById("estado-cabecera");
+    var sem = r.inicio ? "Semana " + semanaActual(r.inicio) + " de 12. " : "";
     if(e.fuerza === 1){
-      dS.textContent = "Ya hiciste la sesión hoy. Podés hacer los flexores o estirar.";
+      tit.textContent = "Sesión hecha";
+      sub.textContent = sem + "Por hoy ya está la fuerza. Si querés sumar, abajo tenés los flexores o estirar.";
+    }else if(hechas >= OBJETIVO_SEMANAL){
+      tit.textContent = "Ya cumpliste las 3 de la semana";
+      sub.textContent = sem + "Hoy podés dejar la fuerza y hacer solo los flexores.";
     }else{
-      dS.textContent = "Cuello: " + carga.cuello + " · encogimientos: " + carga.peso + "."; 
+      tit.textContent = r.inicio ? "Sesión " + (hechas + 1) + " de " + OBJETIVO_SEMANAL : "Fuerza para tu cuello";
+      sub.textContent = r.inicio
+        ? sem + "Isométricos: " + carga.cuello + ". Encogimientos: " + carga.peso + "."
+        : "Tres sesiones por semana, guiadas paso a paso. La primera que hagas arranca el programa.";
     }
+    bot.textContent = e.fuerza === 1 ? "Abrir otra sesión" : "Empezar la sesión";
+    bot.classList.toggle("sec", e.fuerza === 1 || hechas >= OBJETIVO_SEMANAL);
     var n = (typeof e.pausas === "number") ? e.pausas : 0;
-    dP.textContent = n === 0
-      ? "Levantarte y 5 movimientos de cuello."
-      : n + (n === 1 ? " pausa hecha hoy." : " pausas hechas hoy.");
+    document.getElementById("d-pausa").textContent = "Levantarte y 5 movimientos. Dos minutos." +
+      (n ? " Hoy llevás " + n + "." : "");
   }
 
   // =========================================================================
@@ -1715,7 +1763,7 @@ a{color:var(--acento)}
     ocultarAviso();
     if(min > 0){
       REC.timer = setInterval(mostrarAviso, min * 60 * 1000);
-      estadoRec.textContent = "activo";
+      estadoRec.textContent = "Suena mientras esta pestaña esté abierta.";
     }else{
       estadoRec.textContent = "";
     }
@@ -1881,82 +1929,94 @@ a{color:var(--acento)}
            '</div><div class="v">' + esc(v) + '</div><div class="c">' + esc(c) + '</div></div>';
   }
 
-  // ---------- galeria de movimientos ----------
-  // Se dibuja recien cuando abris el plan: son 17 figuras 3D y no hay razon
-  // para tenerlos corriendo desde que carga la pagina. El bucle de FIG solo
-  // redibuja las que estan en pantalla.
+  // ---------- ejercicios: la galeria ----------
+  // Las figuras se crean recien al entrar a la pantalla, y el bucle de FIG solo anima las visibles.
   var GALERIA = [
-    ["retraccion","Retracción de mentón"], ["flexion","Flexión"], ["extension","Extensión"],
-    ["inclinacion","Inclinación lateral"], ["rotacion","Rotación"],
-    ["iso-flexion","Isométrico · flexión"], ["iso-extension","Isométrico · extensión"],
-    ["iso-lateral","Isométrico · lateral"],
-    ["elev-supino","Elevación de cabeza boca arriba"], ["elev-prono","Elevación boca abajo"],
-    ["ccf","Flexión cráneo-cervical"], ["ext-c2","Isométrico de extensores profundos"],
-    ["encogimientos","Encogimientos · trapecio superior"],
-    ["est-trapecio","Estiramiento de trapecio"], ["est-escalenos","Estiramiento de escalenos"],
-    ["est-elevador","Estiramiento del elevador"],
-    ["caminar","Levantarse y caminar"]
+    ["Fuerza", [["iso-flexion","Empujar adelante"], ["iso-extension","Empujar atrás"], ["iso-lateral","Empujar al costado"],
+      ["ccf","Flexores profundos"], ["ext-c2","Extensores profundos"], ["encogimientos","Encogimientos de hombros"],
+      ["elev-supino","Elevación boca arriba"], ["elev-prono","Elevación boca abajo"]]],
+    ["Pausa activa", [["caminar","Levantarse y caminar"], ["retraccion","Retracción de mentón"], ["rotacion","Rotación"],
+      ["inclinacion","Inclinación lateral"], ["flexion","Flexión"], ["extension","Extensión"]]],
+    ["Estiramientos", [["est-trapecio","Trapecio"], ["est-escalenos","Escalenos"], ["est-elevador","Elevador de la escápula"]]]
   ];
-  (function(){
-    var det = document.querySelector(".plan");
+  // la explicacion y la fuente salen del paso de la sesion que usa esa figura
+  function pasoDeFigura(clave){
+    var carga = cargaDeSemana(semanaActual(calcular().inicio)), hay = null;
+    [].concat(bloqueA(), bloqueB(carga, "mano"), bloqueB(carga, "banda"), bloqueB(carga, "resistencia"),
+              bloqueC(carga, "banda"), bloqueD(), PAUSA)
+      .forEach(function(p){ if(!hay && p.fig === clave) hay = p; });
+    return hay;
+  }
+  function pintarGaleria(){
     var cont = document.getElementById("galeria");
-    var hecha = false;
-    function pintar(){
-      if(hecha) return;
-      hecha = true;
-      cont.innerHTML = GALERIA.map(function(g){
-        return '<figure>' + FIG(g[0], g[1]) + '<figcaption>' + esc(g[1]) + '</figcaption></figure>';
-      }).join("");
-    }
-    det.addEventListener("toggle", function(){ if(det.open) pintar(); });
-    if(det.open) pintar();
-  })();
+    if(cont.innerHTML) return;
+    cont.innerHTML = GALERIA.map(function(g, i){
+      return '<section' + (i ? ' class="bloque-v"' : '') + '><h2>' + g[0] + '</h2><div class="galeria">' + g[1].map(function(e){
+        return '<button type="button" class="ficha" data-ver-fig="' + e[0] + '">' + FIG(e[0], e[1], {limpia:true}) +
+               '<b>' + esc(e[1]) + '</b></button>';
+      }).join("") + '</div></section>';
+    }).join("");
+  }
+  document.getElementById("galeria").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-ver-fig]"), p = b && pasoDeFigura(b.getAttribute("data-ver-fig"));
+    if(!p) return;
+    abrirRunner([{bloque:"Ejercicios", titulo:b.querySelector("b").textContent, fig:p.fig, como:p.como,
+                  cuidado:p.cuidado, origen:p.origen, fin:"ver", sig:"Cerrar"}], "ver");
+  });
+
+  // ---------- las cuatro pantallas ----------
+  var VISTAS = ["hoy","ejercicios","progreso","plan"];
+  function irA(v, mover){
+    if(VISTAS.indexOf(v) < 0) v = "hoy";
+    VISTAS.forEach(function(k){ document.getElementById("v-" + k).hidden = (k !== v); });
+    document.querySelectorAll("#nav a").forEach(function(a){
+      if(a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if(v === "ejercicios") pintarGaleria();
+    if(v === "progreso") pintarGrafico();       // recien ahora tiene ancho
+    if(mover){ window.scrollTo(0, 0); document.querySelector("#v-" + v + " h1").focus({preventScroll:true}); }
+  }
+  window.addEventListener("hashchange", function(){ cerrarRunner(); irA(location.hash.slice(1), true); });
+  var esperaAncho;
+  window.addEventListener("resize", function(){ clearTimeout(esperaAncho); esperaAncho = setTimeout(pintarGrafico, 150); });
+
+  document.getElementById("portada-fig").innerHTML = FIG("iso-lateral", "isométrico lateral de cuello", {limpia:true});
+  document.querySelectorAll(".fila-rutina i").forEach(function(h){
+    h.outerHTML = FIG(h.getAttribute("data-fig"), "", {limpia:true}) || "<span></span>";
+  });
 
   // ---------- la semana, dibujada como vertebras ----------
   // Siete dias, una vertebra cada uno: llena si ese dia hiciste la sesion.
   // Es el mismo motivo del icono de la app, y dice de un vistazo lo unico que
   // importa medir — si estas entrenando o no.
   function pintarTira(){
-    var svg = document.getElementById("tira");
-    var pie = document.getElementById("tira-pie");
+    var ol = document.getElementById("tira"), pie = document.getElementById("tira-pie");
     var hoy = hoyISO(), hechas = 0, partes = [];
-
     for(var i = 0; i < 7; i++){
-      var iso = sumarDias(hoy, i - 6);
-      var e = datos[iso] || {};
-      var hizo = e.fuerza === 1;
-      var hay = Object.keys(e).length > 0;
+      var iso = sumarDias(hoy, i - 6), hizo = (datos[iso] || {}).fuerza === 1;
       if(hizo) hechas++;
-      var x = i * 32 + 3;
-      var esHoy = (iso === hoy);
-      partes.push('<rect x="' + x + '" y="6" width="24" height="30" rx="9" ' +
-        'fill="' + (hizo ? "#ff7a00" : "#141414") + '" ' +
-        'stroke="' + (esHoy ? "#ff7a00" : (hay ? "#3a3a3a" : "#262626")) + '" ' +
-        'stroke-width="' + (esHoy ? 2 : 1.5) + '"/>');
-      partes.push('<circle cx="' + (x + 12) + '" cy="21" r="4" fill="' +
-        (hizo ? "#141414" : (hay ? "#3a3a3a" : "#262626")) + '"/>');
-      partes.push('<title>' + esc(iso) + (hizo ? ": sesión hecha" : ": sin sesión") + '</title>');
+      partes.push('<li class="' + (hizo ? "hecha" : "") + (iso === hoy ? " hoy" : "") + '" aria-label="' + corto(iso) +
+        (hizo ? ": sesión hecha" : ": sin sesión") + '"><i></i>' + (iso === hoy ? "hoy" : DIAS[aFecha(iso).getDay()]) + '</li>');
     }
-    svg.innerHTML = partes.join("");
-
-    var faltan = OBJETIVO_SEMANAL - hechas;
+    ol.innerHTML = partes.join("");
     pie.innerHTML = hechas === 0
       ? "Ninguna sesión en los últimos 7 días. El objetivo es <b>3</b>."
-      : "<b>" + hechas + "</b> de 3 sesiones en los últimos 7 días" +
-        (faltan > 0 ? " — te falta" + (faltan > 1 ? "n " + faltan : " 1") + "." : " — objetivo cumplido.");
+      : "<b>" + hechas + (hechas === 1 ? " sesión" : " sesiones") + "</b> en los últimos 7 días. " +
+        (hechas >= OBJETIVO_SEMANAL ? "Objetivo cumplido." : "Con " + (OBJETIVO_SEMANAL - hechas) + " más llegás al objetivo.");
   }
 
-  function pintarEstadoCabecera(r){
-    var el = document.getElementById("estado-cabecera");
-    if(!r.inicio){
-      el.textContent = "Empezá cuando quieras: la primera sesión que hagas arranca el programa.";
+  function pintarTituloProgreso(r){
+    var t = document.getElementById("prog-titulo"), s = document.getElementById("prog-sub");
+    if(r.dolorUlt7 === null || r.dolorPrimeras7 === null){
+      t.textContent = "Progreso";
+      s.textContent = "Cargá el dolor unos días desde Hoy y acá vas a ver cómo se mueve.";
       return;
     }
-    var sem = semanaActual(r.inicio);
-    var txt = "Semana " + sem + " de 12";
-    if(r.dolorUlt7 !== null) txt += " · dolor " + un(r.dolorUlt7) + "/10 esta semana";
-    if(r.adherencia !== null) txt += " · adherencia " + r.adherencia + "%";
-    el.textContent = txt + ".";
+    var d = r.dolorPrimeras7 - r.dolorUlt7, m = un(Math.abs(d));
+    t.textContent = Math.abs(d) < .25 ? "El dolor sigue igual"
+                  : "El dolor " + (d > 0 ? "bajó " : "subió ") + m + (m === "1" ? " punto" : " puntos");
+    s.textContent = "De " + un(r.dolorPrimeras7) + " al principio a " + un(r.dolorUlt7) + " en los últimos 7 días, sobre 10.";
   }
 
   // ---------- render general ----------
@@ -1968,11 +2028,12 @@ a{color:var(--acento)}
     pintarTabla();
     pintarHoy();
     pintarTira();
-    pintarEstadoCabecera(r);
+    pintarTituloProgreso(r);
     pintarRevision(r);
   }
 
   pintarTodo();
+  irA(location.hash.slice(1), false);
 
   // ---------- service worker: que funcione sin internet ----------
   // Solo corre servido por http(s). Abierto con doble clic (file://) no

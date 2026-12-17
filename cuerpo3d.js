@@ -603,16 +603,14 @@ var FIG = (function(){
 
     // la fase, con su barra: cuanto falta para el proximo cambio
     if(e.fase || e.cuenta){
-      var ff = grande ? Math.max(13*(W2/(c.canvas.clientWidth || W2)), u*3.1) : u*4.7, t = e.fase.toUpperCase();
-      c.font = "600 " + ff + "px 'IBM Plex Mono', ui-monospace, Consolas, monospace"; c.textAlign = "center"; c.textBaseline = "middle";
-      if("letterSpacing" in c) c.letterSpacing = ff*.08 + "px";
+      var ff = grande ? Math.max(16*(W2/(c.canvas.clientWidth || W2)), u*3.1) : u*4.7, t = e.fase.charAt(0).toUpperCase() + e.fase.slice(1);
+      c.font = "600 " + ff + "px Inter, system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
       var cu = e.cuenta ? "  " + e.cuenta : "", an2 = c.measureText(t+cu).width + ff*1.7, al = ff*2, yb = H2 - al*.5 - u*2.2;
       c.fillStyle = impresion ? "#fff" : "rgba(10,10,10,.80)"; c.beginPath();
       if(c.roundRect) c.roundRect(W2/2-an2/2, yb-al/2, an2, al, al/2); else c.rect(W2/2-an2/2, yb-al/2, an2, al);
       c.fill(); c.save(); c.clip(); c.fillStyle = "rgba(255,122,0,.30)";
       c.fillRect(W2/2-an2/2, yb-al/2, an2*e.av, al); c.restore();
       c.fillStyle = impresion ? "#000" : "#fff"; c.fillText(t+cu, W2/2, yb+ff*.04);
-      if("letterSpacing" in c) c.letterSpacing = "0px";
     }
   }
 
@@ -1014,6 +1012,8 @@ var FIG = (function(){
     else if(rel && d.real){ if(v.pausa) rel = v.ult || rel; v.ult = rel; e = estado(d, rel.t, d.real(rel.total)); P = interpolar(K[e.a], K[e.b], e.t); }
     else { e = estado(d, t, d.fases); P = d.mover ? d.mover(K[0], t) : interpolar(K[e.a], K[e.b], e.t); }
     if(d.sinBarra) e.av = 0;
+    var limpia = cv.hasAttribute("data-limpia");
+    if(limpia) e = {fase:"", cuenta:0, av:0};
     if(!fijo) P = vida(P, t);
     // ejercicios a dos lados: los musculos cambian con el lado
     var dd = d;
@@ -1028,7 +1028,7 @@ var FIG = (function(){
     escena(dd, P, E, cam, W2, H2);
     c.clearRect(0, 0, W2, H2);
     c.drawImage(G.cv, 0, G.cv.height-H2, W2, H2, 0, 0, W2, H2);
-    guias(c, cam, W2, H2, dd, P, E, e, t, ca >= 300);
+    guias(c, cam, W2, H2, dd, P, E, e, t, ca >= 300 && !limpia);
   }
 
   function visibles(){
@@ -1114,12 +1114,13 @@ var FIG = (function(){
   }
 
   // ---------- lo que usa la app ----------
-  var fn = function(clave, titulo){
+  // opciones: {limpia:true} saca carteles y fase (miniaturas y portada)
+  var fn = function(clave, titulo, op){
     var d = EJ[clave];
     if(!d) return "";
     if(!hay3D()) return '<p class="fig-sin">Este navegador no puede mostrar la figura 3D. Seguí la explicación de abajo.</p>';
     setTimeout(arrancar, 0);
-    return '<canvas class="fig" data-fig="' + clave + '" role="img" aria-label="Animación del ejercicio: ' + esc(titulo || "") + '"></canvas>';
+    return '<canvas class="fig" data-fig="' + clave + '"' + (op && op.limpia ? " data-limpia" : "") + ' role="img" aria-label="Animación del ejercicio: ' + esc(titulo || "") + '"></canvas>';
   };
   fn.claves = function(){ return Object.keys(EJ); };
   // las vistas fijas solo tienen sentido sentado o de pie
