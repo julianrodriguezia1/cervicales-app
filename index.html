@@ -169,41 +169,14 @@ a{color:var(--acento)}
   border-color:var(--linea);color:var(--texto)}
 .acc[disabled] .d{color:var(--texto-tenue)}
 
-/* ---- figuras de los ejercicios ----
-   Muñeco articulado dibujado con trazos redondeados. El cuerpo va en gris
-   (tres tonos: lejos, tronco, cerca), el acento se reserva para lo que se
-   mueve, las flechas, el recorrido y la mano que hace fuerza. */
-.fig{width:100%;max-width:19rem;height:auto;display:block;margin:0 auto}
-.fig line{stroke-linecap:round}
-.fig .f-borde{stroke:var(--fondo-3)}
-.fig .f-borde-c{fill:var(--fondo-3)}
-.fig .f-lejos{stroke:#383838;fill:#383838}
-.fig .f-tronco{stroke:#4f4f4f;fill:#4f4f4f}
-.fig .f-cabeza{fill:#5a5a5a}
-.fig .f-cerca{stroke:#6a6a6a;fill:#6a6a6a}
-.fig .f-mueve{stroke:var(--acento);fill:var(--acento)}
-.fig .f-fant{stroke:var(--acento);fill:var(--acento)}
-.fig .f-fant-g{opacity:.16}
-.fig .f-ojo{fill:#111}
-.fig .f-nariz,.fig .f-nariz-p{fill:#111;opacity:.55}
-.fig .f-boca{stroke:#111;opacity:.55}
-.fig .f-mirada{stroke:#8a8a8a;stroke-dasharray:2 4;fill:none}
-.fig .f-pesa{stroke:#9a9a9a;fill:#9a9a9a}
-.fig .f-pesa-disco{fill:#2c2c2c;stroke:#9a9a9a;stroke-width:2}
-.fig .f-banda{stroke:#c9c9c9;opacity:.7}
-.fig .f-piso{stroke:#333;stroke-width:3}
-.fig .f-mueble{fill:#262626;stroke:#3a3a3a;stroke-width:1.5}
-.fig .f-mueble-l{stroke:#3a3a3a;stroke-width:4}
-.fig .f-tension{fill:var(--acento)}
-.fig .f-flecha{stroke:var(--acento)}
-.fig .f-punta{fill:var(--acento)}
-.fig .f-ruta{stroke:var(--acento);stroke-width:1.6;stroke-dasharray:3 4;fill:none;opacity:.75}
-.fig .f-ruta-punta{fill:var(--acento);opacity:.75}
-.fig .f-guia{stroke:#6a6a6a;stroke-width:.9}
-.fig .f-guia-pt{fill:#9a9a9a}
-.fig .f-nota{font-family:var(--cuerpo,Inter,system-ui,sans-serif);font-size:9.5px;fill:#cfcfcf}
-.fig .f-nota.fuerte{fill:var(--acento);font-weight:600}
-.fig .f-fase{paint-order:stroke;stroke:var(--fondo-3);stroke-width:5px;stroke-linejoin:round;font-family:var(--mono,ui-monospace,monospace);font-size:10px;letter-spacing:.12em;fill:var(--acento)}
+/* Las figuras 3D las dibuja cuerpo3d.js; aca solo va la caja. Se giran arrastrando. */
+.fig{
+  display:block;width:100%;aspect-ratio:4/3;border-radius:8px;
+  background:radial-gradient(circle at 50% 38%,#2b2b2e,#141415 75%);
+  touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;
+}
+.fig:active{cursor:grabbing}
+.fig-sin{margin:0;padding:1rem;font-size:.86rem;color:var(--texto-tenue);text-align:center}
 
 /* ---- plan ---- */
 .plan{background:var(--fondo-2);border:1px solid var(--linea);border-radius:10px;margin-top:1rem}
@@ -226,9 +199,8 @@ a{color:var(--acento)}
 .plan-cuerpo b{color:var(--texto)}
 .plan-cuerpo code{font-family:var(--mono);font-size:.85em;color:var(--texto-suave)}
 
-.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.7rem;margin:.8rem 0 0}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.7rem;margin:.8rem 0 0}
 .galeria figure{margin:0;background:var(--fondo-3);border:1px solid var(--linea);border-radius:9px;padding:.45rem}
-.galeria .fig{max-width:100%}
 .galeria figcaption{font-size:.72rem;color:var(--texto-tenue);text-align:center;margin-top:.3rem;line-height:1.35}
 
 /* ---- recordatorio ---- */
@@ -276,14 +248,26 @@ a{color:var(--acento)}
   width:100%;max-width:34rem;padding:1.4rem 1.5rem 1.5rem;max-height:100%;overflow-y:auto;
 }
 .barra{height:4px;background:var(--fondo-3);border-radius:2px;overflow:hidden;margin-bottom:1.1rem}
-.barra i{display:block;height:100%;background:var(--acento);width:0;transition:width .2s}
+.barra i{display:block;height:100%;background:var(--acento);transform:scaleX(0);transform-origin:left;transition:transform 220ms cubic-bezier(.23,1,.32,1)}
 .runner .bloque{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acento)}
 .runner h3{font-family:var(--titulo);font-size:1.4rem;margin:.5rem 0 0;text-wrap:balance}
 .fig-caja{
   background:var(--fondo-3);border:1px solid var(--linea);border-radius:11px;
   padding:.35rem;margin:1.1rem 0 .2rem;
 }
-.fig-caja .fig{max-width:24rem}
+.fig-caja .fig{transition:opacity 220ms cubic-bezier(.23,1,.32,1)}
+@starting-style{.fig-caja .fig{opacity:0}}
+.fig-mandos{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.5rem 0 0}
+.fig-mandos button{
+  background:transparent;border:1px solid var(--linea);color:var(--texto-suave);border-radius:999px;
+  font-family:var(--cuerpo);font-size:.8rem;padding:.45rem .85rem;min-height:2.25rem;cursor:pointer;
+  transition:transform 140ms cubic-bezier(.23,1,.32,1),border-color 140ms ease,color 140ms ease;
+}
+.fig-mandos button:active{transform:scale(.97)}
+.fig-mandos button:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.fig-mandos button[aria-pressed=true]{border-color:var(--acento);color:var(--acento)}
+.fig-mandos .pista{margin-left:auto;font-size:.74rem;color:var(--texto-tenue)}
+@media (hover:hover) and (pointer:fine){.fig-mandos button:hover{border-color:var(--texto-tenue);color:var(--texto)}}
 .runner .dosis{font-family:var(--mono);font-size:1.05rem;color:var(--texto);margin:.7rem 0 0}
 .runner .como{color:var(--texto-suave);font-size:.94rem;margin:.8rem 0 0}
 .runner .cuidado{color:#fca5a5;font-size:.86rem;margin:.8rem 0 0}
@@ -307,7 +291,17 @@ a{color:var(--acento)}
 .runner .origen{color:var(--texto-tenue);font-size:.78rem;margin:.6rem 0 0;line-height:1.55}
 .reloj{font-family:var(--mono);font-size:3rem;line-height:1;color:var(--acento);margin:1rem 0 0;letter-spacing:-.02em}
 .reloj.quieto{color:var(--texto-tenue)}
-.runner-pie{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.5rem}
+.runner-pie{
+  display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.5rem;
+  position:sticky;bottom:-1.5rem;background:var(--fondo-2);padding:.8rem 0 1.5rem;margin-bottom:-1.5rem;
+}
+@media (max-width:30rem){
+  .runner{padding:.5rem}
+  .runner-caja{padding:1rem 1rem 1.5rem}
+  .runner-pie .btn{padding-left:1rem;padding-right:1rem}
+  .runner h3{font-size:1.2rem}
+  .fig-caja{margin-top:.7rem}
+}
 .runner-pie .paso{margin-left:auto;font-family:var(--mono);font-size:.78rem;color:var(--texto-tenue)}
 .runner .intro{color:var(--texto-suave);font-size:.94rem;margin:.9rem 0 0}
 .runner .intro ul{margin:.6rem 0 0;padding-left:1.15rem}
@@ -355,8 +349,8 @@ a{color:var(--acento)}
           <span class="d" id="d-sesion">4 bloques. Al terminar queda registrada sola.</span>
         </button>
         <button type="button" id="btn-pausa" class="acc">
-          <span class="t">Pausa activa · 1 min</span>
-          <span class="d" id="d-pausa">6 movimientos sentado.</span>
+          <span class="t">Pausa activa · 2 min</span>
+          <span class="d" id="d-pausa">Levantarte y 5 movimientos de cuello.</span>
         </button>
       </div>
       <div class="recordatorio">
@@ -389,42 +383,55 @@ a{color:var(--acento)}
         <h3>La semana</h3>
         <table>
           <tr><th>Qué</th><th>Cuánto</th></tr>
-          <tr><td>Sesión de fuerza</td><td>3 por semana, ~60 min</td></tr>
-          <tr><td>Pausas activas</td><td>cada 30-60 min de estar sentado</td></tr>
+          <tr><td>Sesión de cuello</td><td>3 por semana, ~20 min</td></tr>
+          <tr><td>Flexores profundos</td><td>todos los días, 2 veces: 10 × 10 s</td></tr>
+          <tr><td>Pausas activas</td><td>parate cada 20-30 min de juego; 10 retracciones cada 2 h</td></tr>
+          <tr><td>Estirar para aflojar</td><td>cuando el cuello está cargado, ~8 min: 30 s × 3 cada uno</td></tr>
           <tr><td>Actividad moderada</td><td>150 min por semana — caminar cuenta</td></tr>
           <tr><td>Sueño</td><td>una sola almohada, baja y firme. No boca abajo</td></tr>
         </table>
 
-        <h3>La sesión — 4 bloques, en este orden</h3>
-        <p><b>A · Cuello.</b> Isométrico con banda en 4 direcciones, 1 × 15 cada una. O sin banda:
-        isométrico lateral con la palma contra la cabeza, 60 s × 5 por lado. El cuello no se mueve.</p>
-        <p><b>B · Hombro y brazo.</b> Mancuerna de 2 kg, 15 repeticiones: encogimientos, press,
-        curl, remo inclinado, aperturas, pullover. <em>Es el bloque con la evidencia más fuerte.</em></p>
-        <p><b>C · Tronco.</b> Sentadillas, abdominales, extensión de espalda.</p>
+        <h3>La sesión — solo cuello, 4 bloques, en este orden</h3>
+        <p><b>A · Flexores profundos.</b> Boca arriba, rodillas dobladas: cabeceo chico, como
+        diciendo «sí», sin despegar la cabeza. 10 × 10 s. <em>Es el que mejor respaldo tiene para
+        el cuello adelantado.</em></p>
+        <p><b>B · Fuerza de cuello.</b> Isométrico con banda en 4 direcciones, 1 × 15 cada una (o
+        sin banda: lateral con la palma, 60 s × 5 por lado). Y extensores profundos: dedos arriba de
+        la nuca, la nuca empuja atrás, 10 s × 10 × 3 series.</p>
+        <p><b>C · Trapecio superior.</b> Encogimientos de hombros, 15 repeticiones. El trapecio es
+        músculo del cuello: es el ejercicio que más lo activa.</p>
         <p><b>D · Estiramientos.</b> Trapecio superior, escalenos, elevador de la escápula,
-        apertura de libro. Al final, son el complemento. Nunca tirar de la cabeza con la mano.</p>
+        <b>30 s × 3 por lado</b>. Al final, son el complemento. Nunca tirar de la cabeza con la mano.</p>
+        <p><b>Estirar para aflojar · ~8 min.</b> Trapecio, escalenos y mentón al pecho, 30 s × 3
+        cada uno, y 5 retracciones. Lento, respirando, con los ojos cerrados. Es para cuando el
+        cuello está cargado, no reemplaza a la fuerza.</p>
 
         <h3>Todos los movimientos</h3>
+        <p class="chico">Arrastrá una figura para girarla. En naranja, la zona que trabaja o se estira:
+        es la ubicación anatómica aproximada, para orientarte — DECISIÓN MÍA, no sale de los ensayos.</p>
         <div class="galeria" id="galeria"></div>
 
         <h3>La progresión</h3>
         <table>
-          <tr><th>Semanas</th><th>Cuello</th><th>Mancuerna</th></tr>
-          <tr><td>1-2</td><td>isométrico suave con la mano</td><td>1 kg o sin peso</td></tr>
-          <tr><td>3-4</td><td>banda floja</td><td>1 kg</td></tr>
+          <tr><th>Semanas</th><th>Isométricos</th><th>Encogimientos</th></tr>
+          <tr><td>1-2</td><td>suave, con la mano</td><td>sin peso o 1 kg</td></tr>
+          <tr><td>3-4</td><td>banda floja</td><td>1 a 2 kg</td></tr>
           <tr><td>5-8</td><td>banda con tensión</td><td>2 kg</td></tr>
-          <tr><td>9-12</td><td>más tensión</td><td>2 kg — sostener</td></tr>
+          <tr><td>9-12</td><td>más tensión</td><td>subir si 15 salen fáciles</td></tr>
         </table>
         <p class="chico">Esta rampa no sale de ninguna fuente: es una decisión para poder empezar
         solo. El protocolo publicado son las semanas 5 en adelante.</p>
 
-        <h3>El escritorio — configurar una vez</h3>
+        <h3>El puesto para jugar — configurar una vez</h3>
         <ul>
+          <li><b>No te hundas en la silla:</b> sentado desplomado, la cabeza se va adelante</li>
           <li>Pantalla a <b>50-100 cm</b> de los ojos</li>
           <li>Borde superior de la pantalla <b>a la altura de los ojos o más abajo</b></li>
           <li>Pantalla al frente: nunca más de <b>35°</b> al costado</li>
-          <li>Codos entre <b>90 y 120°</b>, pegados al cuerpo</li>
-          <li>Pies apoyados, rodillas a la altura de las caderas, espalda apoyada</li>
+          <li><b>Dos monitores parejos:</b> la unión al centro. <b>Uno principal:</b> ese de frente</li>
+          <li>¿No leés las cartas? <b>Agrandá la mesa</b>, no te acerques a la pantalla</li>
+          <li><b>Antebrazos apoyados</b>, hombros sueltos; respaldo reclinado 105-120°</li>
+          <li>Pies apoyados, rodillas a la altura de las caderas</li>
         </ul>
         <p><b>Ninguna postura aguanta mucho rato.</b> Cambiar de posición seguido importa más que
         el ángulo exacto.</p>
@@ -489,7 +496,7 @@ a{color:var(--acento)}
           <label class="et">Pausas activas que hiciste hoy</label>
           <div class="fila">
             <input type="number" id="pausas" min="0" max="40" step="1" placeholder="0">
-            <span class="sub" style="margin:0">levantarte y mover el cuello, cada 30-60 min de estar sentado</span>
+            <span class="sub" style="margin:0">levantarte y mover el cuello, cada 20-30 min de juego</span>
           </div>
         </div>
 
@@ -605,6 +612,15 @@ a{color:var(--acento)}
     <p class="bloque" id="r-bloque"></p>
     <h3 id="r-titulo"></h3>
     <div class="fig-caja" id="r-fig"></div>
+    <div class="fig-mandos" id="r-mandos" hidden>
+      <span id="r-vistas" style="display:contents">
+        <button type="button" data-ver="0">Frente</button>
+        <button type="button" data-ver="90">Perfil</button>
+        <button type="button" data-ver="180">Atrás</button>
+      </span>
+      <button type="button" id="r-pausa-fig" aria-pressed="false">Pausar</button>
+      <span class="pista">arrastrá para girar</span>
+    </div>
     <p class="dosis" id="r-dosis"></p>
     <div id="r-reloj-wrap" hidden><p class="reloj" id="r-reloj">0:00</p></div>
     <p class="como" id="r-como"></p>
@@ -622,6 +638,9 @@ a{color:var(--acento)}
   </div>
 </div>
 
+<!-- la persona 3D: datos del cuerpo y motor. Van aparte para no cargar este archivo. -->
+<script src="modelo.js"></script>
+<script src="cuerpo3d.js"></script>
 <script>
 (function(){
   "use strict";
@@ -1094,696 +1113,6 @@ a{color:var(--acento)}
   document.getElementById("btn-imprimir").addEventListener("click", function(){ window.print(); });
 
   // =========================================================================
-  // FIGURAS — un muñeco articulado por ejercicio
-  // Esqueleto 2D con cadera, tronco, cuello, cabeza con cara, hombros, codos,
-  // manos, rodillas y pies. Cada ejercicio se define con dos o tres posturas
-  // (angulos de cada hueso) y una secuencia de fases; el motor interpola entre
-  // posturas y redibuja. Las manos pueden ir a un punto del cuerpo ("frente",
-  // "nuca", "sien1"...) y el codo se resuelve solo (cinematica inversa).
-  // Angulos absolutos en grados: 0 = arriba, 90 = derecha, 180 = abajo.
-  // Sin imagenes externas: todo tiene que andar sin internet.
-  // =========================================================================
-  var FIG = (function(){
-    var W = 240;
-    var L = {torso:50, cuello:8, cabeza:13, brazo:28, ante:29, muslo:36, pierna:35, pie:11};
-    var ANCHO = {torso:24, torsoF:32, cuello:9, brazo:10, pierna:12};
-
-    function v(a,l){ var r = a*Math.PI/180; return [Math.sin(r)*l, -Math.cos(r)*l]; }
-    function suma(p,q){ return [p[0]+q[0], p[1]+q[1]]; }
-    function n(x){ return Math.round(x*10)/10; }
-    function lerp(a,b,t){ return a + (b-a)*t; }
-    function suave(t){ return t<.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2; }
-
-    var BASE = {x:120, y:107, tr:0, tl:1, cu:0, ca:0, hx:0, gi:0, fl:0, hom:0,
-                bc1:178, an1:178, bc2:182, an2:182, mu1:180, pi1:180, mu2:180, pi2:180,
-                muslo:1, fz:0, th:0};
-
-    // ---------- esqueleto ----------
-    function esqueleto(P, d){
-      var fr = d.vista === "frente", f = d.mira || 1, J = {};
-      J.cad = [P.x, P.y];
-      var tl = L.torso*P.tl;
-      J.cue = suma(J.cad, v(P.tr, tl));
-      var hom = suma(J.cad, v(P.tr, tl*0.86 + P.hom));
-      var perp = v(P.tr+90, 1);
-      function lado(p, k){ return suma(p, [perp[0]*k, perp[1]*k]); }
-      if(fr){
-        J.h1 = lado(hom, 18); J.h2 = lado(hom, -18);
-        J.c1 = lado(J.cad, 8); J.c2 = lado(J.cad, -8);
-      }else{
-        J.h1 = J.h2 = hom; J.c1 = J.c2 = J.cad;
-      }
-      J.nuc = suma(suma(J.cue, v(P.cu, L.cuello)), [P.hx, 0]);
-      J.cab = suma(J.nuc, v(P.ca, L.cabeza - 1));
-      J.cara = fr ? P.ca : P.ca + 90*f;
-      J.frente = suma(J.cab, v(P.ca + 90*f, L.cabeza + 4));
-      J.nuca   = suma(J.cab, v(P.ca - 90*f, L.cabeza + 4));
-      J.coron  = suma(J.cab, v(P.ca, L.cabeza + 4));
-      J.sien1  = suma(J.cab, v(P.ca + 90, L.cabeza + 4));
-      J.sien2  = suma(J.cab, v(P.ca - 90, L.cabeza + 4));
-      J.mitcue = suma(J.cue, v(P.cu, L.cuello*.5));
-      J.pecho  = fr ? suma(J.cad, v(P.tr, tl*.66)) : suma(suma(J.cad, v(P.tr, tl*.66)), v(P.tr + 90*f, 6));
-      J.clav1  = suma(lado(J.cue, 8), v(P.tr, -6));
-      J.clav2  = suma(lado(J.cue, -8), v(P.tr, -6));
-      J.ombro1 = J.h1; J.ombro2 = J.h2;
-      var ml = L.muslo*P.muslo;
-      J.ro1 = suma(J.c1, v(P.mu1, ml)); J.to1 = suma(J.ro1, v(P.pi1, L.pierna));
-      J.ro2 = suma(J.c2, v(P.mu2, ml)); J.to2 = suma(J.ro2, v(P.pi2, L.pierna));
-      if(fr){
-        J.pp1 = suma(J.to1, [5, 2]); J.pp2 = suma(J.to2, [-5, 2]);
-      }else{
-        J.pp1 = suma(J.to1, v(P.pi1 - 90*f, L.pie)); J.pp2 = suma(J.to2, v(P.pi2 - 90*f, L.pie));
-      }
-      brazo(J, P, d, 1); brazo(J, P, d, 2);
-      return J;
-    }
-    // codo resuelto por cinematica inversa cuando la mano tiene un destino
-    function brazo(J, P, d, k){
-      var S = J["h"+k], a = L.brazo, b = L.ante;
-      if(P["m"+k+"x"] !== undefined){
-        var T = [P["m"+k+"x"], P["m"+k+"y"]];
-        var dx = T[0]-S[0], dy = T[1]-S[1], dist = Math.sqrt(dx*dx + dy*dy);
-        dist = Math.max(Math.abs(a-b) + .5, Math.min(a + b - .5, dist));
-        var base = Math.atan2(dy, dx);
-        var off = Math.acos((a*a + dist*dist - b*b)/(2*a*dist));
-        var ang = base + (d["codo"+k] || 1)*off;
-        var E = [S[0] + a*Math.cos(ang), S[1] + a*Math.sin(ang)];
-        var ex = T[0]-E[0], ey = T[1]-E[1], le = Math.sqrt(ex*ex + ey*ey) || 1;
-        J["co"+k] = E;
-        J["ma"+k] = [E[0] + ex/le*b, E[1] + ey/le*b];
-      }else{
-        J["co"+k] = suma(S, v(P["bc"+k], a));
-        J["ma"+k] = suma(J["co"+k], v(P["an"+k], b));
-      }
-    }
-    // resuelve los destinos de las manos ("frente", "nuca"...) en cada postura
-    function resolver(d){
-      if(d._K) return d._K;
-      d._K = d.poses.map(function(p){
-        var P = {}, k;
-        for(k in BASE) P[k] = BASE[k];
-        for(k in p) P[k] = p[k];
-        var J0 = esqueleto(P, d);
-        [1,2].forEach(function(i){
-          var m = P["m"+i];
-          if(!m) return;
-          var pt = typeof m[0] === "string" ? suma(J0[m[0]], [m[1]||0, m[2]||0]) : m;
-          P["m"+i+"x"] = pt[0]; P["m"+i+"y"] = pt[1];
-        });
-        // apoyar el tobillo en un punto fijo del piso (sentadilla, remo)
-        if(P.ancla){
-          var J1 = esqueleto(P, d);
-          var dx = P.ancla[0] - J1.to1[0], dy = P.ancla[1] - J1.to1[1];
-          P.x += dx; P.y += dy;
-          ["m1x","m2x"].forEach(function(q){ if(P[q] !== undefined) P[q] += dx; });
-          ["m1y","m2y"].forEach(function(q){ if(P[q] !== undefined) P[q] += dy; });
-        }
-        return P;
-      });
-      return d._K;
-    }
-    function mezcla(A, B, t){
-      var P = {}, k;
-      for(k in A){
-        P[k] = (typeof A[k] === "number" && typeof B[k] === "number") ? lerp(A[k], B[k], t) : A[k];
-      }
-      return P;
-    }
-
-    // ---------- dibujo ----------
-    function linea(p, q, w, cls){
-      return '<line class="'+cls+'" x1="'+n(p[0])+'" y1="'+n(p[1])+'" x2="'+n(q[0])+'" y2="'+n(q[1])+
-             '" stroke-width="'+w+'"/>';
-    }
-    // cada pieza lleva un contorno del color del fondo: donde se superpone
-    // con otra se ve el corte y el muñeco no se vuelve una mancha
-    function hueso(pts, w, cls){
-      var s = "", i;
-      if(cls !== "f-fant") for(i=0;i<pts.length-1;i++) s += linea(pts[i], pts[i+1], w+5, "f-borde");
-      for(i=0;i<pts.length-1;i++) s += linea(pts[i], pts[i+1], w, cls);
-      return s;
-    }
-    function circulo(c, r, cls){
-      return '<circle class="'+cls+'" cx="'+n(c[0])+'" cy="'+n(c[1])+'" r="'+n(r)+'"/>';
-    }
-    function pesa(J, k, d){
-      var M = J["ma"+k], C = J["co"+k];
-      if(d.pesaVista === "barra"){
-        var ang = Math.atan2(M[1]-C[1], M[0]-C[0]) + Math.PI/2;
-        var u = [Math.cos(ang)*8, Math.sin(ang)*8];
-        var p1 = [M[0]-u[0], M[1]-u[1]], p2 = [M[0]+u[0], M[1]+u[1]];
-        return linea(p1, p2, 4, "f-pesa") + circulo(p1, 4.5, "f-pesa-disco") + circulo(p2, 4.5, "f-pesa-disco");
-      }
-      return circulo(M, 7.5, "f-pesa-disco") + circulo(M, 3, "f-pesa");
-    }
-    function cara(J, P, d){
-      var c = J.cab, s = "";
-      if(d.vista === "frente"){
-        var px = v(P.ca + 90, 1), dn = v(P.ca + 180, 1);
-        var en = function(x, y){ return [c[0] + px[0]*x + dn[0]*y, c[1] + px[1]*x + dn[1]*y]; };
-        [-5, 5].forEach(function(x0){
-          var x = x0 + P.gi*7;
-          if(Math.abs(x) < 10.5) s += circulo(en(x, -1 + P.fl*5), 1.7, "f-ojo");
-        });
-        if(Math.abs(P.gi) > .15) s += circulo(en(P.gi*11.5, 3 + P.fl*5), 2.2, "f-nariz");
-        var bx = P.gi*8;
-        if(Math.abs(bx) < 9) s += linea(en(bx-3, 7 + P.fl*4), en(bx+3, 7 + P.fl*4), 1.6, "f-boca");
-        return s;
-      }
-      var f = d.mira || 1;
-      var adel = v(J.cara, 1), arr = v(P.ca, 1);
-      var ojo = [c[0] + adel[0]*6 + arr[0]*3, c[1] + adel[1]*6 + arr[1]*3];
-      s += circulo(ojo, 1.8, "f-ojo");
-      var b1 = [c[0] + adel[0]*11.5 + arr[0]*3, c[1] + adel[1]*11.5 + arr[1]*3];
-      var b2 = [c[0] + adel[0]*11.5 - arr[0]*3, c[1] + adel[1]*11.5 - arr[1]*3];
-      var pu = [c[0] + adel[0]*17 - arr[0]*1, c[1] + adel[1]*17 - arr[1]*1];
-      s += '<polygon class="f-nariz-p" points="'+n(b1[0])+','+n(b1[1])+' '+n(pu[0])+','+n(pu[1])+' '+n(b2[0])+','+n(b2[1])+'"/>';
-      if(d.mirada){
-        var lm = typeof d.mirada === "number" ? d.mirada : 46;
-        var lejos = [ojo[0] + adel[0]*lm, ojo[1] + adel[1]*lm];
-        s += linea([ojo[0]+adel[0]*14, ojo[1]+adel[1]*14], lejos, 1.4, "f-mirada");
-      }
-      return s;
-    }
-    function cuerpo(J, P, d, fantasma){
-      var fr = d.vista === "frente";
-      var m = d.mueve || [];
-      function col(parte, def){
-        if(fantasma) return "f-fant";
-        return m.indexOf(parte) >= 0 ? "f-mueve" : def;
-      }
-      var s = "";
-      var lejos = fr ? "f-cerca" : "f-lejos";
-      // atras: brazo y pierna del lado lejano (de perfil)
-      s += hueso([J.c2, J.ro2, J.to2, J.pp2], ANCHO.pierna, col("pierna2", lejos));
-      if(!fr){
-        s += hueso([J.h2, J.co2, J.ma2], ANCHO.brazo, col("brazo2", "f-lejos"));
-        s += circulo(J.ma2, 5.5, col("mano2", "f-lejos"));
-      }
-      if(fr) s += hueso([J.c1, J.ro1, J.to1, J.pp1], ANCHO.pierna, col("pierna1", "f-cerca"));
-      // tronco
-      var tro = col("tronco", "f-tronco");
-      var arriba = suma(J.cad, v(P.tr, L.torso*P.tl*.84));
-      s += hueso([J.cad, arriba], fr ? ANCHO.torsoF : ANCHO.torso, tro);
-      if(fr) s += hueso([J.h2, J.h1], 13, col("hombros", tro));
-      // cuello y cabeza
-      s += hueso([J.cue, J.nuc], ANCHO.cuello, col("cuello", "f-tronco"));
-      if(d.tension && !fantasma && P.fz > .02){
-        s += '<circle class="f-tension" cx="'+n(J.mitcue[0])+'" cy="'+n(J.mitcue[1])+'" r="'+n(5+6*P.fz)+
-             '" style="opacity:'+n(.15 + .55*P.fz)+'"/>';
-      }
-      if(!fantasma) s += '<circle class="f-borde-c" cx="'+n(J.cab[0])+'" cy="'+n(J.cab[1])+'" r="'+(L.cabeza+2.5)+'"/>';
-      s += circulo(J.cab, L.cabeza, col("cabeza", "f-cabeza"));
-      if(!fantasma) s += cara(J, P, d);
-      // adelante
-      if(!fr) s += hueso([J.c1, J.ro1, J.to1, J.pp1], ANCHO.pierna, col("pierna1", "f-cerca"));
-      if(fr){
-        s += hueso([J.h2, J.co2, J.ma2], ANCHO.brazo, col("brazo2", "f-cerca"));
-        if(d.pesa2 && !fantasma) s += pesa(J, 2, d);
-        s += circulo(J.ma2, 5.5, col("mano2", "f-cerca"));
-      }else if(d.pesa2 && !fantasma) s += pesa(J, 2, d);
-      s += hueso([J.h1, J.co1, J.ma1], ANCHO.brazo, col("brazo1", "f-cerca"));
-      if(d.pesa1 && !fantasma) s += pesa(J, 1, d);
-      s += circulo(J.ma1, 5.5, col("mano1", "f-cerca"));
-      return s;
-    }
-
-    // ---------- flechas, recorridos y carteles ----------
-    function punta(p, q, cls){
-      var a = Math.atan2(q[1]-p[1], q[0]-p[0]);
-      var l = 7, w = 4.5;
-      var b = [q[0] - Math.cos(a)*l, q[1] - Math.sin(a)*l];
-      var o = [-Math.sin(a)*w, Math.cos(a)*w];
-      return '<polygon class="'+(cls||"f-punta")+'" points="'+n(q[0])+','+n(q[1])+' '+n(b[0]+o[0])+','+n(b[1]+o[1])+
-             ' '+n(b[0]-o[0])+','+n(b[1]-o[1])+'"/>';
-    }
-    function flecha(p, q, op){
-      var a = Math.atan2(q[1]-p[1], q[0]-p[0]);
-      var q2 = [q[0] - Math.cos(a)*5, q[1] - Math.sin(a)*5];
-      return '<g style="opacity:'+n(op === undefined ? 1 : op)+'">' + linea(p, q2, 3, "f-flecha") + punta(p, q) + '</g>';
-    }
-    function recorrido(d){
-      if(d._ruta !== undefined) return d._ruta;
-      d._ruta = "";
-      if(!d.traza) return "";
-      var K = resolver(d), s = "";
-      d.traza.forEach(function(tz){
-        var pts = [], i, A = K[tz[1]], B = K[tz[2]];
-        for(i=0;i<=16;i++){
-          var J = esqueleto(mezcla(A, B, suave(i/16)), d);
-          pts.push(J[tz[0]]);
-        }
-        var path = "M" + pts.map(function(p){ return n(p[0]) + " " + n(p[1]); }).join(" L");
-        s += '<path class="f-ruta" d="'+path+'"/>' + punta(pts[pts.length-3], pts[pts.length-1], "f-ruta-punta");
-      });
-      d._ruta = s;
-      return s;
-    }
-    function X(x, d){ return d.espejo ? W - x : x; }
-    // la caja tiene 20 de margen a cada lado para los carteles; zoom acerca
-    // la camara en los ejercicios acostados, que si no quedan chiquitos
-    function caja(d){
-      var z = d.zoom || [120, 102, 1], s = z[2];
-      return [z[0] - 140/s, z[1] - 104/s, 280/s, 208/s];
-    }
-    function ancla(J, a){ return typeof a === "string" ? J[a] : a; }
-    function cartel(J, nt, d){
-      var p = nt.a ? ancla(J, nt.a) : null, t = nt.p;
-      var anchor = nt.al || (p && t[0] < p[0] ? "end" : "start");
-      if(d.espejo) anchor = anchor === "start" ? "end" : anchor === "end" ? "start" : "middle";
-      var tx = X(t[0], d), s = "";
-      if(p && !nt.sinLinea){
-        var px = X(p[0], d);
-        var lx = anchor === "start" ? tx - 3 : anchor === "end" ? tx + 3 : tx;
-        s += '<line class="f-guia" x1="'+n(lx)+'" y1="'+n(t[1]-3)+'" x2="'+n(px)+'" y2="'+n(p[1])+'"/>';
-        s += '<circle class="f-guia-pt" cx="'+n(px)+'" cy="'+n(p[1])+'" r="1.8"/>';
-      }
-      var z = (d.zoom || [0,0,1])[2];
-      s += '<text class="f-nota'+(nt.fuerte ? " fuerte" : "")+'" x="'+n(tx)+'" y="'+n(t[1])+'" text-anchor="'+anchor+
-           '" style="font-size:'+n(9.5/z)+'px">';
-      [].concat(nt.t).forEach(function(l, i){
-        if(d.espejo) l = l.replace(/→|←/g, function(c){ return c === "→" ? "←" : "→"; });
-        s += '<tspan x="'+n(tx)+'" dy="'+(i ? n(10.5/z) : "0")+'">'+esc(l)+'</tspan>';
-      });
-      return s + '</text>';
-    }
-
-    // ---------- estado en el tiempo ----------
-    function estado(d, seg, quieto){
-      var K = resolver(d), F = d.fases;
-      if(quieto){
-        var iq = d.quieto !== undefined ? d.quieto : F[0][0];
-        return {P: K[iq], fase: ""};
-      }
-      var total = 0, i;
-      for(i=0;i<F.length;i++) total += F[i][1];
-      var t = seg % total, prev = F[F.length-1][0];
-      for(i=0;i<F.length;i++){
-        if(t < F[i][1]){
-          return {P: mezcla(K[prev], K[F[i][0]], suave(t / F[i][1])), fase: F[i][2] || ""};
-        }
-        t -= F[i][1];
-        prev = F[i][0];
-      }
-      return {P: K[prev], fase: ""};
-    }
-    function dibujar(d, seg, quieto){
-      var e = estado(d, seg, quieto), P = e.P;
-      var J = d.custom ? null : esqueleto(P, d);
-      var geo = "";
-      if(d.props) geo += d.props(P);
-      if(!d.custom && d.fantasma !== false && !quieto){
-        var K = resolver(d);
-        geo += '<g class="f-fant-g">' + cuerpo(esqueleto(K[d.fantasma || 0], d), K[d.fantasma || 0], d, true) + '</g>';
-      }
-      geo += recorrido(d);
-      geo += d.custom ? d.custom(P) : cuerpo(J, P, d, false);
-      if(d.flechas) geo += d.flechas(J, P);
-      var txt = "";
-      if(d.notas) d.notas.forEach(function(nt){ txt += cartel(J, nt, d); });
-      if(e.fase){
-        var c = caja(d);
-        txt += '<text class="f-fase" x="'+n(c[0] + c[2]/2)+'" y="'+n(c[1] + c[3] - 6*c[2]/280)+'" text-anchor="middle" ' +
-               'style="font-size:'+n(10.5*c[2]/280)+'px">' + esc(e.fase.toUpperCase()) + '</text>';
-      }
-      return (d.espejo ? '<g transform="translate('+W+',0) scale(-1,1)">' + geo + '</g>' : geo) + txt;
-    }
-
-    // ---------- utileria ----------
-    var PISO = 182;
-    function piso(y){ return '<line class="f-piso" x1="14" y1="'+(y||PISO)+'" x2="226" y2="'+(y||PISO)+'"/>'; }
-    function banqueta(x){
-      x = x || 120;
-      return piso() + '<rect class="f-mueble" x="'+(x-22)+'" y="150" width="44" height="7" rx="3"/>' +
-        '<line class="f-mueble-l" x1="'+(x-17)+'" y1="157" x2="'+(x-20)+'" y2="'+PISO+'"/>' +
-        '<line class="f-mueble-l" x1="'+(x+17)+'" y1="157" x2="'+(x+20)+'" y2="'+PISO+'"/>';
-    }
-    function sillaFrente(x){
-      x = x || 120;
-      return piso() + '<rect class="f-mueble" x="'+(x-30)+'" y="141" width="60" height="7" rx="3"/>' +
-        '<line class="f-mueble-l" x1="'+(x-26)+'" y1="148" x2="'+(x-26)+'" y2="'+PISO+'"/>' +
-        '<line class="f-mueble-l" x1="'+(x+26)+'" y1="148" x2="'+(x+26)+'" y2="'+PISO+'"/>';
-    }
-    function colchoneta(y){
-      return '<rect class="f-mueble" x="16" y="'+y+'" width="208" height="5" rx="2.5"/>';
-    }
-
-    // ---------- posturas base ----------
-    function con(base, extra){
-      var o = {}, k;
-      for(k in base) o[k] = base[k];
-      for(k in extra) o[k] = extra[k];
-      return o;
-    }
-    // sentado de perfil, mirando a la derecha, manos sobre los muslos
-    var SENT_P = {x:112, y:143, mu1:90, pi1:180, mu2:88, pi2:178, bc1:168, an1:112, bc2:170, an2:114};
-    // de pie de perfil
-    var PIE_P = {x:112, y:107};
-    // sentado de frente: los muslos vienen hacia vos y se ven cortos
-    var SENT_F = {x:120, y:136, muslo:.22, mu1:178, pi1:180, mu2:182, pi2:180,
-                  bc1:168, an1:176, bc2:192, an2:184};
-    // de pie de frente
-    var PIE_F = {x:120, y:107, mu1:177, pi1:180, mu2:183, pi2:180, bc1:170, an1:174, bc2:190, an2:186};
-
-    var D = {};
-
-    // ---------- cuello: movilidad (pausa activa) ----------
-    D["retraccion"] = {
-      vista:"perfil", props:function(){ return banqueta(112); }, mirada:true,
-      poses:[ con(SENT_P,{}), con(SENT_P,{hx:-8, cu:-6}) ],
-      fases:[[1,1.1,"mentón atrás"],[1,.9,"sostené"],[0,1.1,"soltá"],[0,.7,""]],
-      mueve:["cabeza","cuello"], traza:[["frente",0,1]], zoom:[118,100,1.28], 
-      notas:[{a:"frente", p:[152,36], t:["la mirada","sigue al frente"]},
-             {a:"nuca", p:[80,44], t:["la cabeza va","hacia atrás,","no hacia abajo"]}]
-    };
-    D["flexion"] = {
-      vista:"perfil", props:function(){ return banqueta(112); }, mirada:true,
-      poses:[ con(SENT_P,{}), con(SENT_P,{cu:24, ca:52}) ],
-      fases:[[1,1.4,"mentón al pecho"],[1,.9,"sentí la nuca"],[0,1.4,"volvé despacio"],[0,.6,""]],
-      mueve:["cabeza","cuello"], traza:[["coron",0,1]], zoom:[118,100,1.28], 
-      notas:[{a:"nuca", p:[80,48], t:["estira","atrás"]}]
-    };
-    D["extension"] = {
-      vista:"perfil", props:function(){ return banqueta(112); }, mirada:true,
-      poses:[ con(SENT_P,{}), con(SENT_P,{cu:-14, ca:-40}) ],
-      fases:[[1,1.4,"mirá arriba"],[1,.8,"hasta cómodo"],[0,1.4,"volvé"],[0,.6,""]],
-      mueve:["cabeza","cuello"], traza:[["frente",0,1]], zoom:[118,100,1.28], 
-      notas:[{a:"mitcue", p:[80,72], t:["lento y","relajado"]}]
-    };
-    D["inclinacion"] = {
-      vista:"frente", props:function(){ return sillaFrente(); },
-      poses:[ con(SENT_F,{}), con(SENT_F,{cu:14, ca:34}) ],
-      fases:[[1,1.4,"oreja al hombro"],[1,.9,""],[0,1.4,"volvé"],[0,.5,""]],
-      mueve:["cabeza","cuello"], traza:[["coron",0,1]], zoom:[118,100,1.28], 
-      notas:[{a:"ombro1", p:[166,112], t:["el hombro","no sube"]},
-             {a:"sien1", p:[158,36], t:["la oreja baja","al hombro"]}]
-    };
-    D["rotacion"] = {
-      vista:"frente", props:function(){ return sillaFrente(); }, fantasma:false,
-      poses:[ con(SENT_F,{}), con(SENT_F,{gi:1}), con(SENT_F,{gi:-1}) ],
-      fases:[[1,1.2,"mirá a un lado"],[1,.7,""],[0,1.1,"al centro"],[2,1.2,"al otro lado"],[2,.7,""],[0,1.1,"al centro"]],
-      quieto:1, mueve:["cabeza"], zoom:[118,100,1.28], 
-      flechas:function(J){
-        var c = J.cab;
-        return '<path class="f-ruta" d="M'+n(c[0]-24)+' '+n(c[1]-16)+' Q '+n(c[0])+' '+n(c[1]-36)+' '+n(c[0]+24)+' '+n(c[1]-16)+'"/>' +
-          punta([c[0]+16, c[1]-23], [c[0]+25, c[1]-15], "f-ruta-punta") +
-          punta([c[0]-16, c[1]-23], [c[0]-25, c[1]-15], "f-ruta-punta");
-      },
-      notas:[{a:"sien1", p:[150,34], t:["mirá por encima","del hombro"]},
-             {a:"ombro2", p:[72,118], t:["los hombros","quedan quietos"]}]
-    };
-
-    // ---------- cuello: isometricos ----------
-    // nada se mueve: la mano frena lo que empuja la cabeza. Lo que se anima
-    // es la fuerza (flechas y la tension del cuello), no la cabeza.
-    var FASES_ISO = [[1,.6,"empujá"],[1,1.6,"sostené"],[0,.5,"soltá"],[0,1,""]];
-    D["iso-flexion"] = {
-      vista:"perfil", props:function(){ return banqueta(112); }, tension:true, fantasma:false,
-      codo1:1, mueve:["mano1"], quieto:1,
-      poses:[ con(SENT_P,{m1:["frente",1,-1]}), con(SENT_P,{m1:["frente",1,-1], fz:1}) ],
-      fases:FASES_ISO,
-      flechas:function(J, P){
-        var f = J.frente, c = J.cab;
-        return flecha([f[0]+30, f[1]], [f[0]+9, f[1]], .25 + .75*P.fz) +
-               flecha([c[0]-14, c[1]-24], [c[0]+12, c[1]-24], .25 + .75*P.fz);
-      },
-      zoom:[118,100,1.28], 
-      notas:[{a:null, p:[112,30], t:"la cabeza empuja →", al:"middle", sinLinea:true, fuerte:true},
-             {a:"ma1", p:[160,74], t:["palma en","la frente:","la mano frena"]},
-             {a:"mitcue", p:[76,100], t:["el cuello","no se mueve"]}]
-    };
-    D["iso-extension"] = {
-      vista:"perfil", props:function(){ return banqueta(112); }, tension:true, fantasma:false,
-      codo1:1, mueve:["mano1"], quieto:1,
-      poses:[ con(SENT_P,{m1:["nuca",-1,-1]}), con(SENT_P,{m1:["nuca",-1,-1], fz:1}) ],
-      fases:FASES_ISO,
-      flechas:function(J, P){
-        var f = J.nuca, c = J.cab;
-        return flecha([f[0]-30, f[1]], [f[0]-9, f[1]], .25 + .75*P.fz) +
-               flecha([c[0]+14, c[1]-24], [c[0]-12, c[1]-24], .25 + .75*P.fz);
-      },
-      zoom:[118,100,1.28], 
-      notas:[{a:null, p:[118,30], t:"← la cabeza empuja", al:"middle", sinLinea:true, fuerte:true},
-             {a:"ma1", p:[66,44], t:["mano en","la nuca:","la mano frena"]},
-             {a:"mitcue", p:[156,100], t:["el cuello","no se mueve"]}]
-    };
-    D["iso-lateral"] = {
-      vista:"frente", props:function(){ return sillaFrente(); }, tension:true, fantasma:false,
-      codo1:1, mueve:["mano1"], quieto:1,
-      poses:[ con(SENT_F,{m1:["sien1",1,0]}), con(SENT_F,{m1:["sien1",1,0], fz:1}) ],
-      fases:FASES_ISO,
-      flechas:function(J, P){
-        var s = J.sien1, c = J.cab;
-        return flecha([s[0]+30, s[1]+16], [s[0]+9, s[1]+4], .25 + .75*P.fz) +
-               flecha([c[0]-8, c[1]-24], [c[0]+16, c[1]-24], .25 + .75*P.fz);
-      },
-      zoom:[118,100,1.28], 
-      notas:[{a:null, p:[120,30], t:"la cabeza empuja →", al:"middle", sinLinea:true, fuerte:true},
-             {a:"ma1", p:[170,98], t:["palma al","costado:","la mano frena"]},
-             {a:"mitcue", p:[78,96], t:["el cuello","no se mueve"]}]
-    };
-    // de frente, tu lado derecho queda a la izquierda de la pantalla: el
-    // dibujo base es el lado izquierdo y el derecho sale en espejo
-    D["iso-lateral-der"] = con(D["iso-lateral"], {espejo:true});
-
-    // ---------- resistencia: elevacion de cabeza ----------
-    D["elev-supino"] = {
-      vista:"perfil", props:function(){ return piso(184) + colchoneta(179); },
-      poses:[ {x:122, y:167, tr:-90, cu:-90, ca:-90, bc1:90, an1:90, bc2:90, an2:90, mu1:90, pi1:90, mu2:90, pi2:90},
-              {x:122, y:167, tr:-90, cu:-54, ca:-30, bc1:90, an1:90, bc2:90, an2:90, mu1:90, pi1:90, mu2:90, pi2:90} ],
-      fases:[[1,1.2,"despegá la cabeza"],[1,.6,"un instante"],[0,1.3,"bajá controlando"],[0,.6,""]],
-      mueve:["cabeza","cuello"], traza:[["coron",0,1]], zoom:[104,146,1.6],
-      notas:[{a:"frente", p:[80,124], t:["mentón","al pecho"]},
-             {a:null, p:[104,92], t:"boca arriba, sin almohada", al:"middle", sinLinea:true}]
-    };
-    D["elev-prono"] = {
-      vista:"perfil", mira:-1, mirada:24, props:function(){ return piso(184) + colchoneta(179); },
-      poses:[ {x:122, y:167, tr:-90, cu:-90, ca:-90, bc1:90, an1:90, bc2:90, an2:90, mu1:90, pi1:90, mu2:90, pi2:90},
-              {x:122, y:167, tr:-90, cu:-66, ca:-74, bc1:90, an1:90, bc2:90, an2:90, mu1:90, pi1:90, mu2:90, pi2:90} ],
-      fases:[[1,1.2,"despegá la cabeza"],[1,.6,"un instante"],[0,1.3,"bajá"],[0,.6,""]],
-      mueve:["cabeza","cuello"], traza:[["coron",0,1]], zoom:[104,146,1.6],
-      notas:[{a:"mitcue", p:[96,124], t:["mirada al piso,","sin tirar el","cuello atrás"]},
-             {a:null, p:[104,92], t:"boca abajo, la frente apoyada", al:"middle", sinLinea:true}]
-    };
-
-    // ---------- hombro, escapula y brazo (mancuernas) ----------
-    D["encogimientos"] = {
-      vista:"frente", props:function(){ return piso(); }, pesa1:true, pesa2:true, pesaVista:"barra",
-      poses:[ con(PIE_F,{bc1:176, an1:178, bc2:184, an2:182}),
-              con(PIE_F,{bc1:176, an1:178, bc2:184, an2:182, hom:8}) ],
-      fases:[[1,1,"subí los hombros"],[1,.5,""],[0,1.3,"bajá controlando"],[0,.5,""]],
-      mueve:["hombros","brazo1","brazo2"], traza:[["ombro1",0,1],["ombro2",0,1]],
-      notas:[{a:"ombro1", p:[184,46], t:["hombros hacia","las orejas"]},
-             {a:"co2", p:[40,128], t:["brazos","estirados"]}]
-    };
-    D["press"] = {
-      vista:"frente", props:function(){ return piso(); }, pesa1:true, pesa2:true, pesaVista:"barra",
-      poses:[ con(PIE_F,{bc1:96, an1:4, bc2:-96, an2:-4}),
-              con(PIE_F,{bc1:14, an1:6, bc2:-14, an2:-6}) ],
-      fases:[[1,1.2,"empujá arriba"],[1,.4,""],[0,1.4,"bajá a los hombros"],[0,.5,""]],
-      mueve:["brazo1","brazo2"], traza:[["ma1",0,1]], zoom:[120,96,.86],
-      notas:[{a:"ma2", p:[44,40], t:["hasta estirar","los brazos"]}]
-    };
-    D["curl"] = {
-      vista:"perfil", props:function(){ return piso(); }, pesa1:true, pesa2:true,
-      poses:[ con(PIE_P,{bc1:182, an1:182, bc2:178, an2:178}),
-              con(PIE_P,{bc1:184, an1:30, bc2:180, an2:26}) ],
-      fases:[[1,1.1,"subí"],[1,.4,""],[0,1.4,"bajá controlando"],[0,.5,""]],
-      mueve:["brazo1","brazo2"], traza:[["ma1",0,1]],
-      notas:[{a:"co1", p:[64,120], t:["el codo queda","pegado al cuerpo"]}]
-    };
-    D["remo"] = {
-      vista:"perfil", props:function(){ return piso(); }, pesa1:true, pesa2:true, mirada:false,
-      poses:[ {x:100, y:104, tr:58, cu:62, ca:70, mu1:168, pi1:192, mu2:172, pi2:194,
-               bc1:180, an1:180, bc2:176, an2:178, ancla:[110,178]},
-              {x:100, y:104, tr:58, cu:62, ca:70, mu1:168, pi1:192, mu2:172, pi2:194,
-               bc1:236, an1:184, bc2:232, an2:182, ancla:[110,178]} ],
-      fases:[[1,1.1,"codos atrás"],[1,.5,""],[0,1.4,"bajá controlando"],[0,.5,""]],
-      mueve:["brazo1","brazo2"], traza:[["co1",0,1]],
-      notas:[{a:"pecho", p:[150,30], t:["espalda recta,","inclinada"]},
-             {a:"co1", p:[58,96], t:["llevá los codos","hacia atrás"]}]
-    };
-    D["aperturas"] = {
-      // de frente con el tronco inclinado hacia vos: por eso el tronco se ve corto
-      vista:"frente", props:function(){ return piso(); }, pesa1:true, pesa2:true,
-      poses:[ con(PIE_F,{tl:.62, cu:0, bc1:176, an1:180, bc2:184, an2:180}),
-              con(PIE_F,{tl:.62, cu:0, bc1:96, an1:104, bc2:264, an2:256}) ],
-      fases:[[1,1.4,"abrí"],[1,.4,"juntá omóplatos"],[0,1.5,"cerrá despacio"],[0,.6,""]],
-      mueve:["brazo1","brazo2"], traza:[["ma1",0,1],["ma2",0,1]],
-      notas:[{a:"cue", p:[176,34], t:["tronco inclinado","hacia adelante"]},
-             {a:"co1", p:[192,140], t:["brazos casi","estirados"]}]
-    };
-    D["pullover"] = {
-      vista:"perfil", pesa1:true,
-      props:function(){
-        return piso() + '<rect class="f-mueble" x="34" y="152" width="102" height="8" rx="3"/>' +
-          '<line class="f-mueble-l" x1="44" y1="160" x2="44" y2="'+PISO+'"/>' +
-          '<line class="f-mueble-l" x1="126" y1="160" x2="126" y2="'+PISO+'"/>';
-      },
-      poses:[ {x:124, y:140, tr:-90, cu:-90, ca:-90, mu1:90, pi1:180, mu2:88, pi2:178,
-               bc1:0, an1:0, bc2:2, an2:2},
-              {x:124, y:140, tr:-90, cu:-90, ca:-90, mu1:90, pi1:180, mu2:88, pi2:178,
-               bc1:-84, an1:-88, bc2:-82, an2:-86} ],
-      fases:[[1,1.8,"atrás de la cabeza"],[1,.4,""],[0,1.8,"volvé"],[0,.5,""]],
-      mueve:["brazo1","brazo2"], traza:[["ma1",0,1]], zoom:[110,124,1.15],
-      notas:[{a:null, p:[110,50], t:"acostado en un banco", al:"middle", sinLinea:true}]
-    };
-
-    // ---------- tronco ----------
-    D["sentadilla"] = {
-      vista:"perfil", props:function(){ return piso(); },
-      poses:[ con(PIE_P,{bc1:178, an1:178, bc2:180, an2:180, ancla:[120,178]}),
-              con(PIE_P,{tr:34, cu:30, ca:28, mu1:96, pi1:200, mu2:98, pi2:202, bc1:96, an1:94, bc2:98, an2:96, ancla:[120,178]}) ],
-      fases:[[1,1.3,"bajá"],[1,.3,""],[0,1.3,"subí"],[0,.6,""]],
-      mueve:["tronco","pierna1","pierna2"], traza:[["cad",0,1]],
-      notas:[{a:"cad", p:[44,90], t:["cadera atrás","y abajo"]}]
-    };
-    D["abdominal"] = {
-      vista:"perfil", props:function(){ return piso(184) + colchoneta(179); },
-      poses:[ {x:132, y:167, tr:-90, cu:-90, ca:-90, mu1:40, pi1:150, mu2:42, pi2:152, bc1:86, an1:86, bc2:86, an2:86},
-              {x:132, y:167, tr:-64, cu:-60, ca:-56, mu1:40, pi1:150, mu2:42, pi2:152, bc1:100, an1:98, bc2:100, an2:98} ],
-      fases:[[1,1.3,"despegá la espalda alta"],[1,.5,""],[0,1.5,"bajá despacio"],[0,.6,""]],
-      mueve:["tronco","cabeza","cuello"], traza:[["cue",0,1]], zoom:[118,142,1.45]
-    };
-    D["ext-espalda"] = {
-      vista:"perfil", mira:-1, mirada:24, props:function(){ return piso(184) + colchoneta(179); },
-      poses:[ {x:128, y:167, tr:-90, cu:-90, ca:-90, bc1:90, an1:90, bc2:90, an2:90, mu1:90, pi1:90, mu2:90, pi2:90},
-              {x:128, y:167, tr:-74, cu:-74, ca:-76, bc1:94, an1:92, bc2:94, an2:92, mu1:90, pi1:90, mu2:90, pi2:90} ],
-      fases:[[1,1.4,"despegá el pecho"],[1,.6,""],[0,1.4,"bajá"],[0,.6,""]],
-      mueve:["tronco","cabeza","cuello"], traza:[["cue",0,1]], zoom:[112,142,1.45],
-      notas:[{a:null, p:[112,82], t:"boca abajo, cadera apoyada", al:"middle", sinLinea:true}]
-    };
-
-    // ---------- estiramientos ----------
-    D["est-trapecio"] = {
-      vista:"frente", props:function(){ return sillaFrente(); }, codo1:1,
-      poses:[ con(SENT_F,{m1:["coron",0,-1], m2:[94,146]}),
-              con(SENT_F,{tr:8, cu:16, ca:36, gi:.45, fl:.5, m1:["sien1",-2,-6], m2:[94,146]}) ],
-      fases:[[1,1.6,"cabeza al costado"],[1,1.6,"sostené"],[0,1.4,"volvé"],[0,.5,""]],
-      mueve:["cabeza","cuello","tronco"], fantasma:0,
-      zoom:[118,100,1.28], 
-      notas:[{a:"ma1", p:[166,36], t:["la mano","acompaña,","no tira"]},
-             {a:"ma2", p:[72,152], t:["la otra mano","agarra la silla"]}]
-    };
-    D["est-escalenos"] = {
-      vista:"frente", props:function(){ return sillaFrente(); }, codo1:-1,
-      poses:[ con(SENT_F,{m1:["clav2",3,2]}),
-              con(SENT_F,{cu:14, ca:30, gi:.5, fl:-.6, m1:["clav2",3,2]}) ],
-      fases:[[1,1.6,"oreja al hombro"],[1,.8,"girá despacio"],[1,.8,""],[0,1.4,"volvé"],[0,.5,""]],
-      mueve:["cabeza","cuello"],
-      zoom:[118,100,1.28], 
-      notas:[{a:"ma1", p:[70,124], t:["mano en la","clavícula","del otro lado"]},
-             {a:"frente", p:[160,36], t:["cabeza un","poco atrás"]}]
-    };
-    D["est-elevador"] = {
-      vista:"frente", props:function(){ return sillaFrente(); }, codo1:1,
-      poses:[ con(SENT_F,{m1:["coron",0,-1], m2:[94,146]}),
-              con(SENT_F,{tr:8, cu:20, ca:40, gi:.6, fl:1, m1:["coron",-2,-2], m2:[94,146]}) ],
-      fases:[[1,1.6,"mentón al pecho, girá"],[1,1.6,"sostené"],[0,1.4,"volvé"],[0,.5,""]],
-      mueve:["cabeza","cuello","tronco"], fantasma:0,
-      zoom:[118,100,1.28], 
-      notas:[{a:"ma1", p:[166,36], t:["mano arriba","de la cabeza,","no tira"]},
-             {a:"ma2", p:[72,152], t:["la otra mano","agarra la silla"]}]
-    };
-    D["apertura-libro"] = {
-      // vista desde el techo: acostado de costado. El brazo de arriba sube
-      // hacia vos (por eso se achica) y baja del otro lado.
-      fantasma:false,
-      poses:[ {th:0}, {th:170} ],
-      fases:[[1,2,"abrí, siguiéndolo con la mirada"],[1,.6,""],[0,2,"cerrá"],[0,.6,""]],
-      custom:function(P){
-        var s = "";
-        var co = Math.cos(P.th*Math.PI/180);
-        // cuerpo de costado, cabeza a la izquierda
-        s += '<rect class="f-mueble" x="18" y="84" width="204" height="40" rx="6"/>';
-        s += hueso([[86,104],[176,104]], 30, "f-tronco");
-        s += hueso([[176,110],[196,134],[200,148]], 13, "f-cerca");        // pierna de arriba a 90°
-        s += hueso([[176,100],[214,98]], 12, "f-lejos");                    // pierna de abajo estirada
-        s += hueso([[92,112],[92,150]], 10, "f-lejos");                     // brazo de abajo, al frente
-        s += circulo([92,152], 5.5, "f-lejos");
-        var largo = 44*co;
-        var punta2 = [96, 104 + largo + (co >= 0 ? 4 : -4)];
-        s += hueso([[96,104], punta2], 10, "f-mueve");
-        s += circulo(punta2, 5.5 + 2*(1 - Math.abs(co)), "f-mueve");
-        s += '<circle class="f-borde-c" cx="62" cy="104" r="15.5"/>' + circulo([62,104], L.cabeza, "f-mueve");
-        var nz = 104 + 15*co;
-        if(Math.abs(co) > .2) s += circulo([62, nz], 2.4, "f-nariz");
-        else s += circulo([62,104], 2.4, "f-nariz");
-        s += '<path class="f-ruta" d="M118 152 A 48 48 0 0 0 118 56"/>' +
-             punta([119,64],[118,55],"f-ruta-punta");
-        return s;
-      },
-      notas:[{a:null, p:[120,22], t:"visto desde el techo, acostado de costado", al:"middle", sinLinea:true},
-             {a:[196,136], p:[206,172], t:["rodilla a 90°"], al:"end", sinLinea:false},
-             {a:[92,150], p:[40,172], t:["brazos al frente"], al:"middle"}]
-    };
-
-    // ---------- moverse ----------
-    D["caminar"] = {
-      vista:"perfil", props:function(){ return piso(); }, fantasma:false,
-      poses:[ con(PIE_P,{mu1:160, pi1:176, mu2:202, pi2:212, bc1:200, an1:190, bc2:160, an2:140}),
-              con(PIE_P,{mu1:202, pi1:212, mu2:160, pi2:176, bc1:160, an1:140, bc2:200, an2:190}) ],
-      fases:[[1,.7,"caminá"],[0,.7,"caminá"]],
-      mueve:["pierna1","pierna2"],
-      notas:[{a:null, p:[120,22], t:"pará y caminá unos minutos", al:"middle", sinLinea:true}]
-    };
-
-    // ---------- version corta: elevacion lateral con banda ----------
-    D["elev-lateral"] = {
-      vista:"frente",
-      props:function(){ return piso(); },
-      poses:[ con(PIE_F,{bc1:166, an1:168, bc2:194, an2:192}),
-              con(PIE_F,{bc1:92, an1:94, bc2:268, an2:266}) ],
-      fases:[[1,2,"subí · 2 s"],[0,2,"bajá · 2 s"]],
-      mueve:["brazo1","brazo2"], traza:[["ma1",0,1]],
-      flechas:function(J){
-        return linea(J.pp1, J.ma1, 2.2, "f-banda") + linea(J.pp2, J.ma2, 2.2, "f-banda");
-      },
-      notas:[{a:"pp1", p:[204,172], t:["banda bajo","los pies"]},
-             {a:"ma1", p:[200,54], t:["hasta","el hombro"]}]
-    };
-
-    // ---------- animacion ----------
-    // Un solo bucle para todas las figuras en pantalla. Respeta
-    // prefers-reduced-motion: sin animacion, se ve la postura de trabajo.
-    var quieto = false;
-    try{ quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
-    var activo = false;
-    function bucle(ts){
-      var figs = document.querySelectorAll("svg.fig[data-fig]");
-      if(!figs.length){ activo = false; return; }
-      var vh = window.innerHeight || 800;
-      for(var i=0;i<figs.length;i++){
-        var el = figs[i], d = D[el.getAttribute("data-fig")];
-        if(!d) continue;
-        var r = el.getBoundingClientRect();
-        if(r.width === 0 || r.bottom < 0 || r.top > vh) continue;
-        if(!el._t0) el._t0 = ts;
-        el.lastChild.innerHTML = dibujar(d, (ts - el._t0)/1000, false);
-      }
-      requestAnimationFrame(bucle);
-    }
-    function arrancar(){
-      if(quieto || activo || typeof requestAnimationFrame !== "function") return;
-      activo = true;
-      requestAnimationFrame(bucle);
-    }
-
-    var fn = function(clave, titulo){
-      var d = D[clave];
-      if(!d) return "";
-      setTimeout(arrancar, 0);
-      return '<svg class="fig" data-fig="'+clave+'" viewBox="'+caja(d).map(n).join(" ")+'" xmlns="http://www.w3.org/2000/svg" ' +
-             'role="img" aria-label="Dibujo del ejercicio: ' + esc(titulo || "") + '"><g>' +
-             dibujar(d, 0, true) + '</g></svg>';
-    };
-    fn.claves = function(){ return Object.keys(D); };
-    // para la pagina de prueba: un cuadro de la animacion en el segundo seg
-    fn.cuadro = function(clave, seg){ return dibujar(D[clave], seg, false); };
-    return fn;
-  })();
-
-  // =========================================================================
   // SESIÓN GUIADA Y PAUSA ACTIVA
   // Los ejercicios, las dosis y las advertencias salen de contenido/plan.md.
   // Donde el protocolo no publica un número, el paso lo dice: FALTA.
@@ -1793,17 +1122,22 @@ a{color:var(--acento)}
                       "reproducido con series y repeticiones en PMID 25995604.";
   var FUENTE_F1 = "Folleto de fisioterapia de St George's University Hospitals NHS (F1).";
   var FUENTE_F3 = "Folleto de fisioterapia de Cambridge University Hospitals NHS (F3).";
+  var FUENTE_CCF = "Chaiyawijit 2024 (PMID 38570915): 10 s × 10 repeticiones, 2 veces por día, " +
+                   "en casa y sin aparato; mismo ejercicio en Suvarnnato 2019 (PMID 30881101). " +
+                   "Meta-análisis de 25 ensayos (PMID 42348285): baja el dolor y mejora la cabeza adelantada.";
+  var FUENTE_EXT = "Suvarnnato 2019 (PMID 30881101): isométrico del semiespinoso cervical, " +
+                   "10 s × 10 × 3 series, 30 s de descanso entre series.";
   var FUENTE_PAUSAS = "Ensayo aleatorizado por conglomerados en oficinistas (PMID 33906239): " +
-                      "aumentar pausas activas redujo la nueva aparición de dolor.";
+                      "levantarse seguido redujo la nueva aparición de dolor de cuello.";
 
   // Rampa de carga por semana. NO sale de ninguna fuente: es la decisión
   // documentada como DECISIÓN MÍA en plan.md. El protocolo publicado son
   // las semanas 5 en adelante.
   function cargaDeSemana(sem){
-    if(sem <= 2) return {cuello:"isométrico suave, con la mano", peso:"1 kg o sin peso", rampa:true};
-    if(sem <= 4) return {cuello:"banda floja, o la mano firme",  peso:"1 kg",            rampa:true};
+    if(sem <= 2) return {cuello:"isométrico suave, con la mano", peso:"sin peso o 1 kg", rampa:true};
+    if(sem <= 4) return {cuello:"banda floja, o la mano firme",  peso:"1 a 2 kg",        rampa:true};
     if(sem <= 8) return {cuello:"banda con tensión",             peso:"2 kg",            rampa:false};
-    return          {cuello:"banda con más tensión",             peso:"2 kg — sostener", rampa:false};
+    return          {cuello:"banda con más tensión",             peso:"2 kg o más, si 15 salen fáciles", rampa:false};
   }
   function semanaActual(inicio){
     if(!inicio) return 1;
@@ -1827,22 +1161,47 @@ a{color:var(--acento)}
         "</ul></div>" + aviso +
         "<p class=\"como\" style=\"margin-top:1.1rem\">¿Qué sesión hacés hoy?</p>" +
         "<div class=\"opcion\">" +
-        "<button class=\"btn\" type=\"button\" data-modo=\"banda\">Fuerza · con banda<br><small>~60 min</small></button>" +
-        "<button class=\"btn sec\" type=\"button\" data-modo=\"mano\">Fuerza · con la mano<br><small>~60 min</small></button>" +
-        "<button class=\"btn sec\" type=\"button\" data-modo=\"resistencia\">Resistencia<br><small>~45 min</small></button>" +
-        "<button class=\"btn sec\" type=\"button\" data-modo=\"corta\">Corta · todos los días<br><small>2 min</small></button>" +
+        "<button class=\"btn\" type=\"button\" data-modo=\"banda\">Cuello · con banda<br><small>~20 min</small></button>" +
+        "<button class=\"btn sec\" type=\"button\" data-modo=\"mano\">Cuello · con la mano<br><small>~30 min</small></button>" +
+        "<button class=\"btn sec\" type=\"button\" data-modo=\"resistencia\">Resistencia<br><small>~15 min</small></button>" +
+        "<button class=\"btn sec\" type=\"button\" data-modo=\"corta\">Diaria · flexores<br><small>2 min y medio</small></button>" +
+        "<button class=\"btn sec\" type=\"button\" data-modo=\"estirar\">Estirar para aflojar<br><small>~8 min</small></button>" +
         "</div>",
       origen: "La regla de parar sale de la Chartered Society of Physiotherapy y de F1/F3. " +
-              "Los dos brazos del ensayo funcionaron: a los 3 años no había diferencia entre " +
-              "fuerza y resistencia en dolor ni discapacidad (PMID 17525699). Los 60 y 45 " +
-              "minutos son los del ensayo, textual. La corta es otro ensayo: 2 minutos por día, " +
-              "5 días por semana, bajó el dolor de cuello y hombro (PMID 21177034)."
+              "Solo ejercicios de cuello desde el 17/12/2026. Las duraciones son una cuenta mía, " +
+              "no están publicadas. Los dos brazos del ensayo de Ylinen funcionaron igual a los " +
+              "3 años (PMID 17525699). La diaria son los flexores profundos, 2 veces por día " +
+              "(PMID 38570915)."
     };
   }
 
-  function bloqueA(carga, modo){
+  // Flexión cráneo-cervical: 10 repeticiones de 10 s. Cada paso dura 15 s:
+  // 10 de sostén y 5 de soltar. Los 5 s son DECISIÓN MÍA: la fuente dice
+  // "a short rest" sin número.
+  function bloqueA(bloque){
+    var pasos = [];
+    for(var i=1;i<=10;i++){
+      pasos.push({
+        bloque: bloque || "Bloque A · Flexores profundos",
+        titulo: "Flexión cráneo-cervical",
+        fig: "ccf",
+        dosis: "repetición " + i + " de 10 · 10 s sosteniendo",
+        seg: 15,
+        como: "Boca arriba, rodillas dobladas, la cabeza apoyada. Cabeceo <strong>lento y chico, " +
+              "como diciendo «sí»</strong>: el mentón va hacia adentro y la cabeza no se despega. " +
+              "Sostené hasta que el reloj marque 0:05; ahí soltá y respirá.",
+        cuidado: i === 1 ? "FALTA: sin el aparato de presión no hay forma de saber tu nivel. Si se " +
+                 "marcan los tendones de adelante del cuello, es demasiado: hacelo más chico. Los 5 s " +
+                 "de descanso son decisión mía — la fuente dice «un descanso corto»." : "",
+        origen: FUENTE_CCF
+      });
+    }
+    return pasos;
+  }
+
+  function bloqueB(carga, modo){
     if(modo === "resistencia"){
-      // Brazo de resistencia del mismo ensayo: elevación de cabeza, 3 x 20.
+      // Brazo de resistencia del ensayo de Ylinen: elevación de cabeza, 3 x 20.
       return [
         {p:"boca arriba", f:"elev-supino", c:"Acostado boca arriba, sin almohada. Despegá la cabeza de la " +
            "colchoneta llevando el mentón al pecho, sostené un instante y bajá controlando."},
@@ -1850,7 +1209,7 @@ a{color:var(--acento)}
            "al frente sin tirar el cuello hacia atrás, sostené un instante y bajá."}
       ].map(function(e){
         return {
-          bloque: "Bloque A · Cuello (resistencia)",
+          bloque: "Bloque B · Fuerza de cuello (resistencia)",
           titulo: "Elevación de cabeza — " + e.p,
           fig: e.f,
           dosis: "3 series × 20 repeticiones",
@@ -1862,14 +1221,15 @@ a{color:var(--acento)}
         };
       });
     }
+    var pasos;
     if(modo === "mano"){
       // F1, E7: isométrico lateral 60 s x 5 por lado. Es la única dosis de
       // cuello con número que publica un folleto clínico.
-      var pasos = [];
+      pasos = [];
       ["derecho","izquierdo"].forEach(function(lado){
         for(var i=1;i<=5;i++){
           pasos.push({
-            bloque: "Bloque A · Cuello",
+            bloque: "Bloque B · Fuerza de cuello",
             titulo: "Isométrico lateral — lado " + lado,
             fig: lado === "derecho" ? "iso-lateral-der" : "iso-lateral",
             dosis: "60 segundos · serie " + i + " de 5",
@@ -1881,66 +1241,69 @@ a{color:var(--acento)}
           });
         }
       });
-      return pasos;
+    }else{
+      pasos = [
+        {d:"flexión",   f:"iso-flexion",   c:"Banda o mano contra la frente. Empujá hacia adelante y resistí."},
+        {d:"extensión", f:"iso-extension", c:"Banda o mano en la nuca. Empujá hacia atrás y resistí."},
+        {d:"lateral derecha",   f:"iso-lateral-der", c:"Banda o mano en el costado derecho de la cabeza. Empujá y resistí."},
+        {d:"lateral izquierda", f:"iso-lateral", c:"Banda o mano en el costado izquierdo. Empujá y resistí."}
+      ].map(function(e){
+        return {
+          bloque: "Bloque B · Fuerza de cuello",
+          titulo: "Isométrico de cuello — " + e.d,
+          fig: e.f,
+          dosis: "1 serie × 15 repeticiones",
+          como: e.c + " <strong>El cuello no se mueve.</strong> Carga de hoy: " + carga.cuello + ".",
+          cuidado: "FALTA: el protocolo no publica cuánto dura cada repetición. Sostené cada una " +
+                   "un par de segundos y soltá.",
+          origen: FUENTE_YLINEN + " El ensayo usó el 80 % del máximo isométrico medido con " +
+                  "dinamómetro — sin ese aparato, la intensidad es a criterio."
+        };
+      });
     }
-    return [
-      {d:"flexión",   f:"iso-flexion",   c:"Banda o mano contra la frente. Empujá hacia adelante y resistí."},
-      {d:"extensión", f:"iso-extension", c:"Banda o mano en la nuca. Empujá hacia atrás y resistí."},
-      {d:"lateral derecha",   f:"iso-lateral-der", c:"Banda o mano en el costado derecho de la cabeza. Empujá y resistí."},
-      {d:"lateral izquierda", f:"iso-lateral", c:"Banda o mano en el costado izquierdo. Empujá y resistí."}
-    ].map(function(e){
-      return {
-        bloque: "Bloque A · Cuello",
-        titulo: "Isométrico de cuello — " + e.d,
-        fig: e.f,
-        dosis: "1 serie × 15 repeticiones",
-        como: e.c + " <strong>El cuello no se mueve.</strong> Carga de hoy: " + carga.cuello + ".",
-        cuidado: "FALTA: el protocolo no publica cuánto dura cada repetición. Sostené cada una " +
-                 "un par de segundos y soltá.",
-        origen: FUENTE_YLINEN + " El ensayo usó el 80 % del máximo isométrico medido con " +
-                "dinamómetro — sin ese aparato, la intensidad es a criterio."
-      };
-    });
+    // Extensores profundos: 3 series de 10 x 10 s con 30 s entre series.
+    for(var s=1;s<=3;s++){
+      pasos.push({
+        bloque: "Bloque B · Fuerza de cuello",
+        titulo: "Isométrico de extensores profundos",
+        fig: "ext-c2",
+        dosis: "serie " + s + " de 3 · 10 repeticiones de 10 s",
+        seg: 150,
+        como: "Sentado derecho, sin apoyar la espalda. Las yemas de los dedos de las dos manos en la " +
+              "<strong>parte alta de la nuca, justo debajo del cráneo</strong>. La nuca empuja hacia " +
+              "atrás y los dedos no la dejan ir: <strong>no se mueve nada</strong>. 10 s empujando, " +
+              "unos 5 s soltando, 10 veces. El reloj marca la serie entera.",
+        cuidado: s === 1 ? "DECISIÓN MÍA: en el ensayo la resistencia la ponía el fisioterapeuta con " +
+                 "dos dedos sobre la segunda vértebra. Hacerlo con tus dedos no está estudiado. " +
+                 "Sin dolor, siempre." : "",
+        origen: FUENTE_EXT
+      });
+      if(s < 3) pasos.push({
+        bloque: "Bloque B · Fuerza de cuello",
+        titulo: "Descanso",
+        dosis: "30 segundos",
+        seg: 30,
+        como: "Soltá los hombros y respirá.",
+        origen: FUENTE_EXT
+      });
+    }
+    return pasos;
   }
 
-  function bloqueB(carga, modo){
+  function bloqueC(carga, modo){
     var esRes = (modo === "resistencia");
-    return [
-      {n:"Encogimientos de hombros", f:"encogimientos", c:"Brazos al costado, subí los hombros hacia las orejas y bajá controlando."},
-      {n:"Press por encima de la cabeza", f:"press", c:"Desde los hombros, empujá hacia arriba hasta estirar los brazos."},
-      {n:"Curl de bíceps", f:"curl", c:"Codos pegados al cuerpo, subí las mancuernas doblando el codo."},
-      {n:"Remo inclinado", f:"remo", c:"Torso inclinado hacia adelante con la espalda recta. Llevá los codos hacia atrás."},
-      {n:"Aperturas", f:"aperturas", c:"Torso inclinado, brazos casi estirados. Abrí hacia los costados juntando los omóplatos."},
-      {n:"Pullover", f:"pullover", c:"Acostado, llevá las mancuernas por detrás de la cabeza y volvé."}
-    ].map(function(e){
-      return {
-        bloque: "Bloque B · Hombro, escápula y brazo",
-        titulo: e.n,
-        fig: e.f,
-        dosis: (esRes ? "3 series × 20 repeticiones · " : "15 repeticiones · ") + carga.peso,
-        como: e.c,
-        cuidado: "FALTA: el protocolo no publica cuánto descansar entre series ni entre " +
-                 "ejercicios. Tomate lo que necesites para hacer la serie siguiente con la " +
-                 "misma forma.",
-        origen: FUENTE_YLINEN + " Es el bloque con la evidencia más fuerte de todo el plan: " +
-                "Cochrane le da calidad moderada y el efecto más grande (SMD −0,71)."
-      };
-    });
-  }
-
-  function bloqueC(){
-    return [{n:"Sentadillas",f:"sentadilla"},{n:"Abdominales",f:"abdominal"},
-            {n:"Extensión de espalda",f:"ext-espalda"}].map(function(e){
-      return {
-        bloque: "Bloque C · Tronco",
-        titulo: e.n,
-        fig: e.f,
-        dosis: "sin dosis publicada",
-        como: "El protocolo incluye este bloque pero no publica series ni repeticiones.",
-        cuidado: "FALTA: hacé lo que puedas sostener sin perder la forma. No hay número respaldado.",
-        origen: FUENTE_YLINEN
-      };
-    });
+    return [{
+      bloque: "Bloque C · Trapecio superior",
+      titulo: "Encogimientos de hombros",
+      fig: "encogimientos",
+      dosis: (esRes ? "3 series × 20 repeticiones · " : "15 repeticiones · ") + carga.peso,
+      como: "De pie, una mancuerna en cada mano, brazos al costado. Subí los hombros hacia las " +
+            "orejas y bajá controlando. <strong>Los brazos no se doblan ni se levantan.</strong>",
+      cuidado: "FALTA: 2 kg es el peso del protocolo; el estudio que midió el trapecio usó 20 a 30 kg. " +
+               "Subí cuando 15 salgan fáciles y sin dolor. Cuánto subir no está publicado.",
+      origen: FUENTE_YLINEN + " El trapecio superior es músculo del cuello: entrenarlo con fuerza " +
+              "bajó su dolor (PMID 18163419), y el encogimiento es lo que más lo activa (PMID 18339796)."
+    }];
   }
 
   function bloqueD(){
@@ -1958,22 +1321,18 @@ a{color:var(--acento)}
       {n:"Elevador de la escápula", fg:"est-elevador",
        c:"Una mano arriba de la cabeza. Llevá la cabeza hacia el pecho, girá y llevá la oreja al " +
          "hombro. Agarrá la silla con la otra mano e incliná el cuerpo. Los dos lados.",
-       cu:"No tires de la cabeza con la mano.", f:FUENTE_F3},
-      {n:"Apertura de libro", fg:"apertura-libro", dosis:"10 veces por lado",
-       c:"De costado, brazos estirados al frente, la pierna de arriba con cadera y rodilla a 90°. " +
-         "Al exhalar subí el brazo de arriba hacia el techo y llevalo al otro lado, siguiéndolo " +
-         "con la mirada y la cabeza.",
-       cu:"", f:FUENTE_F1}
+       cu:"No tires de la cabeza con la mano.", f:FUENTE_F3}
     ].map(function(e){
       return {
         bloque: "Bloque D · Estiramientos",
         titulo: e.n,
         fig: e.fg,
-        dosis: e.dosis || "sin tiempo de sostén publicado",
+        dosis: "30 s × 3 por lado, alternando",
         como: e.c,
-        cuidado: e.cu || (e.dosis ? "" : "FALTA: el folleto original deja el tiempo en blanco para " +
-                 "que lo complete el fisioterapeuta. No hay número universal."),
-        origen: e.f + " Van al final: son el complemento, no el plato principal."
+        cuidado: e.cu,
+        origen: e.f + " Sostén de 30 s × 3: Ylinen 2007 (PMID 17351694) para trapecio y escalenos; " +
+                "Ali 2025 (PMID 40067324) para el elevador. Alternar los lados es decisión mía. " +
+                "Van al final: estirar solo no corrige la postura (PMID 38834878)."
       };
     });
   }
@@ -1981,53 +1340,100 @@ a{color:var(--acento)}
   function pasoFinal(modo){
     return {
       bloque: "Listo",
-      titulo: modo === "resistencia" ? "Sesión de resistencia terminada" : "Sesión terminada",
+      titulo: modo === "corta" ? "Flexores hechos" : modo === "estirar" ? "Cuello estirado" :
+              modo === "resistencia" ? "Sesión de resistencia terminada" : "Sesión terminada",
       dosis: "",
-      como: "Al cerrar queda marcada como hecha en el día de hoy.",
+      como: (modo === "corta" || modo === "estirar")
+            ? "Esto no cuenta como la sesión de cuello de 3 por semana: es aparte y no se registra."
+            : "Al cerrar queda marcada como hecha en el día de hoy.",
       origen: "Sostener esto es el tratamiento: con adherencia alta el ejercicio iguala a la " +
-              "terapia manual (PMID 40273517). En el ensayo original la gente promedió 1,9 " +
-              "sesiones por semana y funcionó igual.",
-      fin: "fuerza"
+              "terapia manual (PMID 40273517). Y cuando la gente deja, el efecto no se sostiene " +
+              "(PMID 33435941).",
+      fin: (modo === "corta" || modo === "estirar") ? "aparte" : "fuerza"
     };
   }
 
-  // Sesión corta: otro ensayo, otra población. 2 minutos por día de un solo
-  // ejercicio con banda elástica, 5 días por semana, 10 semanas.
+  // Sesión diaria: los flexores profundos solos. Desde el 17/12/2026
+  // reemplaza a la elevación lateral con banda (ejercicio de hombro).
   function sesionCorta(){
-    return [{
-      bloque: "Sesión corta · 2 minutos",
-      titulo: "Elevación lateral con banda",
-      fig: "elev-lateral",
-      dosis: "2 minutos · hasta que no salga una más bien hecha",
-      seg: 120,
-      como: "De pie, la banda pisada con los dos pies y una punta en cada mano. Subí los brazos " +
-            "hacia los costados, un poco adelante, hasta la altura del hombro: <strong>2 segundos " +
-            "para subir, sin pausa arriba, 2 segundos para bajar.</strong> Seguí hasta que no puedas " +
-            "hacer otra con buena forma. Cuando hagas 12 con facilidad, banda más dura.",
-      cuidado: "FALTA: el resumen no dice cuántas series entran en los 2 minutos ni cuánto se " +
-               "descansa. Hacé las que salgan con buena forma dentro del tiempo.",
-      origen: "Andersen y col., Pain 2011 (PMID 21177034): 2 minutos por día, 5 días por semana, " +
-              "10 semanas; el dolor bajó 1,4 puntos sobre 10 contra el grupo control. El ejercicio " +
-              "(elevación lateral en el plano de la escápula), el ritmo de 2 s y el ir hasta el fallo " +
-              "con carga de 8 a 12 repeticiones están en el informe del mismo ensayo (PMID 23758661). " +
-              "Ojo: eran adultos sanos con dolor frecuente de cuello y hombro, no el ensayo de " +
-              "Ylinen; es un plan B para los días que no da el tiempo, no un reemplazo verificado."
-    }];
+    return bloqueA("Diaria · flexores profundos");
+  }
+
+  // Estirar para aflojar: el programa de estiramiento del ensayo de Ylinen
+  // 2007 (PMID 17351694), textual: trapecio, escalenos y extensores 30 s x 3,
+  // y retraccion 5 x 3-5 s. Alternar los lados es DECISION MIA.
+  var FUENTE_EST = "Ylinen 2007 (PMID 17351694): 30 s × 3 cada estiramiento y 5 retracciones " +
+                   "de 3-5 s, 5 veces por semana, unos 10 minutos. El dolor bajó 19 mm sobre 100 " +
+                   "en 4 semanas, en un ensayo sin grupo sin tratamiento.";
+  function sesionEstirar(){
+    var pasos = [];
+    var lento = " Lento, respirando, y si podés con los ojos cerrados.";
+    [{n:"Trapecio superior", f:"est-trapecio",
+      c:"Sentado. Incliná la cabeza hacia un costado, con la mano de ese lado apoyada arriba de " +
+        "la cabeza solo para acompañar. Con la otra mano agarrá la silla."},
+     {n:"Escalenos", f:"est-escalenos",
+      c:"Mano opuesta sobre la clavícula, cerca del esternón. Cabeza levemente atrás, la oreja " +
+        "al hombro, y girá despacio hacia el mismo lado."}].forEach(function(e){
+      for(var i=1;i<=6;i++){
+        var lado = (i % 2) ? "un lado" : "el otro lado";
+        pasos.push({
+          bloque: "Estirar para aflojar",
+          titulo: e.n + " — " + lado,
+          fig: (i % 2) ? e.f : e.f + "-2",
+          dosis: "30 segundos · vez " + Math.ceil(i/2) + " de 3 de este lado",
+          seg: 30,
+          como: e.c + lento,
+          cuidado: "No tires de la cabeza con la mano." +
+                   (i === 1 ? " Alternar los lados es decisión mía: el ensayo no dice si eran los dos." : ""),
+          origen: FUENTE_EST + " Técnica de F3."
+        });
+      }
+    });
+    for(var j=1;j<=3;j++){
+      pasos.push({
+        bloque: "Estirar para aflojar",
+        titulo: "Extensores — mentón al pecho",
+        fig: "flexion",
+        dosis: "30 segundos · vez " + j + " de 3",
+        seg: 30,
+        como: "Bajá el mentón hacia el pecho hasta sentir el estiramiento atrás del cuello. " +
+              "Quedate ahí." + lento,
+        origen: FUENTE_EST
+      });
+    }
+    pasos.push({
+      bloque: "Estirar para aflojar",
+      titulo: "Retracción de mentón",
+      fig: "retraccion",
+      dosis: "5 veces · sostené 3 a 5 s cada una",
+      seg: 25,
+      como: "Sentado derecho, la mirada al frente. La cabeza hacia atrás, sin bajarla ni subirla. " +
+            "Sostené y soltá.",
+      origen: FUENTE_EST
+    });
+    return pasos;
   }
 
   function armarSesion(modo){
     if(modo === "corta") return sesionCorta().concat([pasoFinal(modo)]);
+    if(modo === "estirar") return sesionEstirar().concat([pasoFinal(modo)]);
     var r = calcular();
     var sem = semanaActual(r.inicio);
     var carga = cargaDeSemana(sem);
-    return [].concat(bloqueA(carga, modo), bloqueB(carga, modo), bloqueC(), bloqueD(),
+    return [].concat(bloqueA(), bloqueB(carga, modo), bloqueC(carga, modo), bloqueD(),
                      [pasoFinal(modo)]);
   }
 
   var PAUSA = [
-    {t:"Retracción de mentón", f:"retraccion", d:"10 veces", seg:20,
-     c:"Espalda recta. Meté el mentón hacia atrás sin inclinar la cabeza, como haciendo papada. " +
-       "Sostené un segundo en el final y soltá."},
+    {t:"Levantate", f:"caminar", d:"un minuto, por lo menos", seg:0,
+     c:"Pará y caminá. Es lo único que pedía el ensayo que previno el dolor nuevo: no quedarse " +
+       "en la silla durante la pausa. Soltá los hombros.",
+     o:FUENTE_PAUSAS},
+    {t:"Retracción de mentón", f:"retraccion", d:"10 veces", seg:30,
+     c:"Sentado derecho, la mirada al frente. Llevá la cabeza hacia atrás, como haciendo papada, " +
+       "sin bajarla ni subirla. Sostené unos segundos en el final y soltá.",
+     o:"Chaiyawijit 2024 (PMID 38570915): 10 repeticiones, 6 veces por día o cada 2 horas. " +
+       "Mismos resultados que los flexores acostado."},
     {t:"Rotación", f:"rotacion", d:"suave, los dos lados", seg:20,
      c:"Girá la cabeza a mirar por encima de un hombro, volvé al centro, y al otro. Al exhalar.",
      cu:"Si da mareo, pará y consultá."},
@@ -2036,19 +1442,16 @@ a{color:var(--acento)}
     {t:"Flexión", f:"flexion", d:"suave", seg:15,
      c:"Bajá el mentón hacia el pecho hasta sentir el estiramiento atrás. Volvé despacio."},
     {t:"Extensión", f:"extension", d:"suave", seg:15,
-     c:"Mirá hacia arriba, hasta donde estés cómodo. Lento y relajado."},
-    {t:"Levantate", f:"caminar", d:"unos minutos", seg:0,
-     c:"Pará, caminá un poco, hacé alguna tarea de pie. Esto es lo que más pesa de toda la pausa: " +
-       "el problema es la quietud, no el ángulo."}
+     c:"Mirá hacia arriba, hasta donde estés cómodo. Lento y relajado."}
   ].map(function(e){
     return {
       bloque:"Pausa activa", titulo:e.t, fig:e.f, dosis:e.d, seg:e.seg, como:e.c, cuidado:e.cu || "",
-      origen: FUENTE_PAUSAS
+      origen: e.o || "Movimientos de F1, F3 y F4 (NHS)."
     };
   }).concat([{
     bloque:"Listo", titulo:"Pausa hecha", dosis:"",
     como:"Al cerrar se suma una pausa al día de hoy.",
-    origen:"Movimientos y regla de \"poco y muchas veces\" de F1, F3 y F4 (NHS).",
+    origen:"Regla de \"poco y muchas veces\" de F2, F3 y F4 (NHS). " + FUENTE_PAUSAS,
     fin:"pausa"
   }]);
 
@@ -2078,13 +1481,13 @@ a{color:var(--acento)}
     return Math.floor(s/60) + ":" + pad(s % 60);
   }
   function arrancarTimer(seg){
-    R.resto = seg;
+    R.resto = seg; R.tic = Date.now();
     elRelojWrap.hidden = false;
     elReloj.textContent = mmss(R.resto);
     elReloj.className = "reloj";
     pararTimer();
     R.timer = setInterval(function(){
-      R.resto--;
+      R.resto--; R.tic = Date.now();
       elReloj.textContent = mmss(Math.max(0, R.resto));
       if(R.resto <= 0){
         pararTimer();
@@ -2094,15 +1497,45 @@ a{color:var(--acento)}
     }, 1000);
   }
 
+  // Si el paso siguiente usa la misma figura, se deja la que esta: no parpadea y
+  // conserva el angulo que eligio. Con cronometro, la figura marca el ritmo real.
+  var elMandos = document.getElementById("r-mandos");
+  var elPausaFig = document.getElementById("r-pausa-fig");
+  function pintarFigura(p){
+    var cv = elFig.querySelector("canvas");
+    if(!p.fig || !cv || cv.getAttribute("data-fig") !== p.fig){
+      elFig.innerHTML = p.fig ? FIG(p.fig, p.titulo) : "";
+      cv = elFig.querySelector("canvas");
+      elPausaFig.setAttribute("aria-pressed", "false");
+      elPausaFig.textContent = "Pausar";
+    }
+    elFig.hidden = !elFig.innerHTML;
+    elMandos.hidden = !cv;
+    if(!cv) return;
+    document.getElementById("r-vistas").style.display = FIG.tieneVistas(p.fig) ? "contents" : "none";
+    FIG.reloj(cv, p.seg && FIG.conRitmo(p.fig) ? function(){
+      return {t: p.seg - R.resto + Math.min(.999, (Date.now() - R.tic)/1000), total: p.seg};
+    } : null);
+  }
+  elMandos.addEventListener("click", function(ev){
+    var b = ev.target.closest("button"), cv = elFig.querySelector("canvas");
+    if(!b || !cv) return;
+    if(b === elPausaFig){
+      var si = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", si ? "true" : "false");
+      b.textContent = si ? "Seguir" : "Pausar";
+      FIG.pausar(cv, si);
+    }else FIG.ver(cv, +b.getAttribute("data-ver"));
+  });
+
   function pintarPaso(){
     var p = R.pasos[R.i];
     pararTimer();
 
     elBloque.textContent = p.bloque || "";
     elTitulo.textContent = p.titulo || "";
-    var svg = p.fig ? FIG(p.fig, p.titulo) : "";
-    elFig.innerHTML = svg;
-    elFig.hidden = !svg;
+    pintarFigura(p);
+    elR.firstElementChild.scrollTop = 0;     // lo primero que se ve es la figura
     elDosis.textContent = p.dosis || "";
     elDosis.hidden = !p.dosis;
     elComo.innerHTML = p.como || "";
@@ -2124,7 +1557,7 @@ a{color:var(--acento)}
     elFuente.hidden = !p.origen;
     elFuente.open = false;
 
-    elBarra.style.width = Math.round((R.i / (R.pasos.length - 1)) * 100) + "%";
+    elBarra.style.transform = "scaleX(" + (R.i / (R.pasos.length - 1)) + ")";
     elPasoN.textContent = (R.i + 1) + " / " + R.pasos.length;
     elAtras.disabled = (R.i === 0);
     elAtras.style.visibility = (R.i === 0) ? "hidden" : "visible";
@@ -2155,6 +1588,13 @@ a{color:var(--acento)}
     if(R.i > 0){ R.i--; pintarPaso(); }
   }
   function terminar(tipo){
+    if(tipo === "aparte"){
+      // diaria de flexores y estirar: no son la sesión de 3 por semana
+      cerrarRunner();
+      aviso.textContent = "Hecho.";
+      setTimeout(function(){ aviso.textContent = ""; }, 3000);
+      return;
+    }
     var iso = hoyISO();
     var e = datos[iso] || {};
     if(tipo === "fuerza"){ e.fuerza = 1; }
@@ -2171,7 +1611,7 @@ a{color:var(--acento)}
     R.pasos = pasos; R.i = 0; R.tipo = tipo;
     elR.setAttribute("data-abierto","si");
     pintarPaso();
-    elSiguiente.focus();
+    elSiguiente.focus({preventScroll:true});
   }
   function cerrarRunner(){
     pararTimer();
@@ -2211,16 +1651,15 @@ a{color:var(--acento)}
     var sem = semanaActual(r.inicio);
     var carga = cargaDeSemana(sem);
 
+    bS.disabled = false;
     if(e.fuerza === 1){
-      bS.disabled = true;
-      dS.textContent = "Ya la hiciste hoy.";
+      dS.textContent = "Ya hiciste la sesión hoy. Podés hacer los flexores o estirar.";
     }else{
-      bS.disabled = false;
-      dS.textContent = "Cuello: " + carga.cuello + " · mancuerna: " + carga.peso + "."; 
+      dS.textContent = "Cuello: " + carga.cuello + " · encogimientos: " + carga.peso + "."; 
     }
     var n = (typeof e.pausas === "number") ? e.pausas : 0;
     dP.textContent = n === 0
-      ? "6 movimientos sentado."
+      ? "Levantarte y 5 movimientos de cuello."
       : n + (n === 1 ? " pausa hecha hoy." : " pausas hechas hoy.");
   }
 
@@ -2443,7 +1882,7 @@ a{color:var(--acento)}
   }
 
   // ---------- galeria de movimientos ----------
-  // Se dibuja recien cuando abris el plan: son 25 SVG animados y no hay razon
+  // Se dibuja recien cuando abris el plan: son 17 figuras 3D y no hay razon
   // para tenerlos corriendo desde que carga la pagina. El bucle de FIG solo
   // redibuja las que estan en pantalla.
   var GALERIA = [
@@ -2452,12 +1891,11 @@ a{color:var(--acento)}
     ["iso-flexion","Isométrico · flexión"], ["iso-extension","Isométrico · extensión"],
     ["iso-lateral","Isométrico · lateral"],
     ["elev-supino","Elevación de cabeza boca arriba"], ["elev-prono","Elevación boca abajo"],
-    ["encogimientos","Encogimientos"], ["press","Press"], ["curl","Curl"],
-    ["remo","Remo inclinado"], ["aperturas","Aperturas"], ["pullover","Pullover"],
-    ["sentadilla","Sentadillas"], ["abdominal","Abdominales"], ["ext-espalda","Extensión de espalda"],
+    ["ccf","Flexión cráneo-cervical"], ["ext-c2","Isométrico de extensores profundos"],
+    ["encogimientos","Encogimientos · trapecio superior"],
     ["est-trapecio","Estiramiento de trapecio"], ["est-escalenos","Estiramiento de escalenos"],
-    ["est-elevador","Estiramiento del elevador"], ["apertura-libro","Apertura de libro"],
-    ["caminar","Levantarse y caminar"], ["elev-lateral","Sesión corta · elevación lateral"]
+    ["est-elevador","Estiramiento del elevador"],
+    ["caminar","Levantarse y caminar"]
   ];
   (function(){
     var det = document.querySelector(".plan");

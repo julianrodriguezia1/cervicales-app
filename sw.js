@@ -1,10 +1,11 @@
 // Estrategia mixta, elegida por un problema concreto:
-//   - la PAGINA va network-first, porque si no una version nueva no se ve
-//     hasta que el navegador decida soltar la cache vieja;
+//   - la PAGINA y sus scripts (modelo.js, cuerpo3d.js) van network-first, porque si
+//     no una version nueva no se ve hasta que el navegador suelte la cache vieja, y
+//     la pagina nueva podria quedar con las figuras viejas;
 //   - los ESTATICOS (iconos, manifest) van cache-first, porque no cambian.
 // En los dos casos, sin internet se sirve lo cacheado: la app funciona offline.
-var CACHE = "cervicales-v5";
-var ARCHIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icono.svg",
+var CACHE = "cervicales-v7";
+var ARCHIVOS = ["./", "./index.html", "./modelo.js", "./cuerpo3d.js", "./manifest.webmanifest", "./icono.svg",
                 "./icono-192.png", "./icono-512.png", "./icono-maskable.png"];
 
 self.addEventListener("install", function(ev){
@@ -28,6 +29,19 @@ self.addEventListener("fetch", function(ev){
   if(ev.request.method !== "GET") return;
   // Las fuentes de Google son de otro dominio: que pasen de largo.
   if(new URL(ev.request.url).origin !== location.origin) return;
+
+  if(new URL(ev.request.url).pathname.endsWith(".js")){
+    ev.respondWith(
+      fetch(ev.request).then(function(res){
+        if(res.ok){
+          var copia = res.clone();
+          caches.open(CACHE).then(function(c){ c.put(ev.request, copia); });
+        }
+        return res;
+      }).catch(function(){ return caches.match(ev.request); })
+    );
+    return;
+  }
 
   if(esPagina(ev.request)){
     ev.respondWith(
