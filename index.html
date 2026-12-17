@@ -315,6 +315,10 @@ td.num{font-variant-numeric:tabular-nums}
 }
 .op small{font-size:.9rem;font-weight:400;color:var(--texto-tenue);white-space:nowrap}
 .op[aria-pressed=true]{border-color:var(--acento)}
+.op{flex-wrap:wrap;row-gap:.5rem}
+.op .dur{flex-basis:100%;height:5px;border-radius:3px;background:var(--fondo-3);overflow:hidden}
+.op .dur i{display:block;height:100%;border-radius:3px;background:var(--texto-tenue);transition:background-color 140ms ease}
+.op[aria-pressed=true] .dur i{background:var(--acento)}
 .runner-pie{
   position:sticky;bottom:0;display:flex;gap:.6rem;flex:none;background:var(--fondo);border-top:1px solid var(--linea);
   padding:.8rem 1.25rem calc(.8rem + env(safe-area-inset-bottom));
@@ -532,7 +536,7 @@ td.num{font-variant-numeric:tabular-nums}
         <h2>La semana</h2>
         <table>
           <tr><th>Qué</th><th>Cuánto</th></tr>
-          <tr><td>Sesión de cuello</td><td>3 por semana, ~20 min</td></tr>
+          <tr><td>Sesión de cuello</td><td>3 por semana, ~12 min con banda, ~19 con la mano</td></tr>
           <tr><td>Flexores profundos</td><td>todos los días, 2 veces: 10 × 10 s</td></tr>
           <tr><td>Pausas activas</td><td>parate cada 20-30 min de juego; 10 retracciones cada 2 h</td></tr>
           <tr><td>Estirar para aflojar</td><td>cuando el cuello está cargado, ~8 min: 30 s × 3 cada uno</td></tr>
@@ -541,17 +545,16 @@ td.num{font-variant-numeric:tabular-nums}
         </table>
       </section>
       <section>
-        <h2>La sesión, en este orden</h2>
-        <p><b>A · Flexores profundos.</b> Boca arriba, rodillas dobladas: cabeceo chico, como
-        diciendo «sí», sin despegar la cabeza. 10 × 10 s. <em>Es el que mejor respaldo tiene para
-        el cuello adelantado.</em></p>
-        <p><b>B · Fuerza de cuello.</b> Isométrico con banda en 4 direcciones, 1 × 15 cada una (o
-        sin banda: lateral con la palma, 60 s × 5 por lado). Y extensores profundos: dedos arriba de
-        la nuca, la nuca empuja atrás, 10 s × 10 × 3 series.</p>
-        <p><b>C · Trapecio superior.</b> Encogimientos de hombros, 15 repeticiones. El trapecio es
+        <h2>La sesión de fuerza, en este orden</h2>
+        <p><b>Fuerza de cuello.</b> Isométrico con banda en 4 direcciones, 1 × 15 cada una (o
+        sin banda: lateral con la palma, 60 s × 5 por lado, un lado y el otro). Y extensores
+        profundos: dedos arriba de la nuca, la nuca empuja atrás, 10 s × 10 × 3 series.</p>
+        <p><b>Trapecio superior.</b> Encogimientos de hombros, 15 repeticiones. El trapecio es
         músculo del cuello: es el ejercicio que más lo activa.</p>
-        <p><b>D · Estiramientos.</b> Trapecio superior, escalenos, elevador de la escápula,
-        <b>30 s × 3 por lado</b>. Al final, son el complemento. Nunca tirar de la cabeza con la mano.</p>
+        <p><b>Los flexores profundos</b> no van en la sesión con banda ni con la mano: ya son la
+        diaria, 10 × 10 s, 2 veces por día. <em>Es el que mejor respaldo tiene para el cuello
+        adelantado.</em> La de resistencia los sigue teniendo, con los estiramientos de trapecio,
+        escalenos y elevador de la escápula, 30 s × 3 por lado.</p>
         <p><b>Estirar para aflojar · ~8 min.</b> Trapecio, escalenos y mentón al pecho, 30 s × 3
         cada uno, y 5 retracciones. Lento, respirando, con los ojos cerrados. Es para cuando el
         cuello está cargado, no reemplaza a la fuerza.</p>
@@ -1167,12 +1170,15 @@ if(typeof FIG !== "function"){
   }
 
   var RUTINAS = {
-    banda:{n:"Fuerza con banda", t:"unos 20 min", fig:"iso-flexion"},
-    mano:{n:"Fuerza con la mano", t:"unos 30 min", fig:"iso-lateral"},
-    resistencia:{n:"Resistencia", t:"unos 15 min", fig:"elev-supino"},
-    corta:{n:"Flexores profundos", t:"2 min y medio", fig:"ccf"},
-    estirar:{n:"Estirar para aflojar", t:"unos 8 min", fig:"est-trapecio"}
+    // min: cuenta mía con los segundos de cada paso. Banda: 4 × 15 × ~3 s + 510 s de
+    // extensores + 45 s de encogimientos = 735 s. Mano: 600 + 510 + 45 = 1155 s.
+    banda:{n:"Fuerza con banda", t:"unos 12 min", min:12, fig:"iso-flexion"},
+    mano:{n:"Fuerza con la mano", t:"unos 19 min", min:19, fig:"iso-lateral"},
+    resistencia:{n:"Resistencia", t:"unos 15 min", min:15, fig:"elev-supino"},
+    corta:{n:"Flexores profundos", t:"2 min y medio", min:2.5, fig:"ccf"},
+    estirar:{n:"Estirar para aflojar", t:"unos 8 min", min:8, fig:"est-trapecio"}
   };
+  var MIN_MAX = Math.max.apply(null, Object.keys(RUTINAS).map(function(k){ return RUTINAS[k].min; }));
   // La primera pantalla: las tres reglas y que rutina. Elegir una muestra su figura y su largo.
   function pasoIntro(sem, carga, modo){
     var aviso = carga.rampa
@@ -1194,7 +1200,9 @@ if(typeof FIG !== "function"){
         "<div class=\"ops\" role=\"group\" aria-label=\"Qué sesión hacés hoy\">" +
         Object.keys(RUTINAS).map(function(k){
           return "<button class=\"op\" type=\"button\" data-modo=\"" + k + "\" aria-pressed=\"" + (k === modo) + "\">" +
-                 RUTINAS[k].n + "<small>" + RUTINAS[k].t + "</small></button>";
+                 RUTINAS[k].n + "<small>" + RUTINAS[k].t + "</small>" +
+                 "<span class=\"dur\" aria-hidden=\"true\"><i style=\"width:" +
+                 Math.round(RUTINAS[k].min / MIN_MAX * 100) + "%\"></i></span></button>";
         }).join("") + "</div>" + aviso,
       origen: "La regla de parar sale de la Chartered Society of Physiotherapy y de F1/F3. " +
               "Solo ejercicios de cuello desde el 17/12/2026. Las duraciones son una cuenta mía, " +
@@ -1211,7 +1219,7 @@ if(typeof FIG !== "function"){
     var pasos = [];
     for(var i=1;i<=10;i++){
       pasos.push({
-        bloque: bloque || "Bloque A: Flexores profundos",
+        bloque: bloque || "Flexores profundos",
         titulo: "Flexión cráneo-cervical",
         fig: "ccf",
         dosis: "repetición " + i + " de 10 · 10 s sosteniendo",
@@ -1238,7 +1246,7 @@ if(typeof FIG !== "function"){
            "al frente sin tirar el cuello hacia atrás, sostené un instante y bajá."}
       ].map(function(e){
         return {
-          bloque: "Bloque B: Fuerza de cuello (resistencia)",
+          bloque: "Fuerza de cuello (resistencia)",
           titulo: "Elevación de cabeza — " + e.p,
           fig: e.f,
           dosis: "3 series × 20 repeticiones",
@@ -1253,12 +1261,13 @@ if(typeof FIG !== "function"){
     var pasos;
     if(modo === "mano"){
       // F1, E7: isométrico lateral 60 s x 5 por lado. Es la única dosis de
-      // cuello con número que publica un folleto clínico.
+      // cuello con número que publica un folleto clínico. Los lados van
+      // alternados, uno y uno: DECISIÓN MÍA (el folleto no dice el orden).
       pasos = [];
-      ["derecho","izquierdo"].forEach(function(lado){
-        for(var i=1;i<=5;i++){
+      for(var i=1;i<=5;i++){
+        ["derecho","izquierdo"].forEach(function(lado){
           pasos.push({
-            bloque: "Bloque B: Fuerza de cuello",
+            bloque: "Fuerza de cuello",
             titulo: "Isométrico lateral — lado " + lado,
             fig: lado === "derecho" ? "iso-lateral-der" : "iso-lateral",
             dosis: "60 segundos · serie " + i + " de 5",
@@ -1266,10 +1275,11 @@ if(typeof FIG !== "function"){
             como: "Sentado o de pie. Apoyá la palma en el costado de la cabeza e intentá " +
                   "inclinarla hacia ese lado resistiendo con la mano. <strong>El cuello no se " +
                   "mueve.</strong> Respirá normal.",
-            origen: FUENTE_F1 + " Ejercicio E7, 60 s × 5 por lado."
+            origen: FUENTE_F1 + " Ejercicio E7, 60 s × 5 por lado. Alternar un lado y el " +
+                    "otro es decisión mía: el folleto no dice en qué orden."
           });
-        }
-      });
+        });
+      }
     }else{
       pasos = [
         {d:"flexión",   f:"iso-flexion",   c:"Banda o mano contra la frente. Empujá hacia adelante y resistí."},
@@ -1278,7 +1288,7 @@ if(typeof FIG !== "function"){
         {d:"lateral izquierda", f:"iso-lateral", c:"Banda o mano en el costado izquierdo. Empujá y resistí."}
       ].map(function(e){
         return {
-          bloque: "Bloque B: Fuerza de cuello",
+          bloque: "Fuerza de cuello",
           titulo: "Isométrico de cuello — " + e.d,
           fig: e.f,
           dosis: "1 serie × 15 repeticiones",
@@ -1293,7 +1303,7 @@ if(typeof FIG !== "function"){
     // Extensores profundos: 3 series de 10 x 10 s con 30 s entre series.
     for(var s=1;s<=3;s++){
       pasos.push({
-        bloque: "Bloque B: Fuerza de cuello",
+        bloque: "Fuerza de cuello",
         titulo: "Isométrico de extensores profundos",
         fig: "ext-c2",
         dosis: "serie " + s + " de 3 · 10 repeticiones de 10 s",
@@ -1308,7 +1318,7 @@ if(typeof FIG !== "function"){
         origen: FUENTE_EXT
       });
       if(s < 3) pasos.push({
-        bloque: "Bloque B: Fuerza de cuello",
+        bloque: "Fuerza de cuello",
         titulo: "Descanso",
         dosis: "30 segundos",
         seg: 30,
@@ -1322,7 +1332,7 @@ if(typeof FIG !== "function"){
   function bloqueC(carga, modo){
     var esRes = (modo === "resistencia");
     return [{
-      bloque: "Bloque C: Trapecio superior",
+      bloque: "Trapecio superior",
       titulo: "Encogimientos de hombros",
       fig: "encogimientos",
       dosis: (esRes ? "3 series × 20 repeticiones · " : "15 repeticiones · ") + carga.peso,
@@ -1353,7 +1363,7 @@ if(typeof FIG !== "function"){
        cu:"No tires de la cabeza con la mano.", f:FUENTE_F3}
     ].map(function(e){
       return {
-        bloque: "Bloque D: Estiramientos",
+        bloque: "Estiramientos",
         titulo: e.n,
         fig: e.fg,
         dosis: "30 s × 3 por lado, alternando",
@@ -1449,6 +1459,10 @@ if(typeof FIG !== "function"){
     var r = calcular();
     var sem = semanaActual(r.inicio);
     var carga = cargaDeSemana(sem);
+    // Desde el 17/12/2026, por pedido de Julián: banda y mano son solo fuerza.
+    // Los flexores ya son la diaria y los estiramientos tienen su rutina.
+    if(modo === "banda" || modo === "mano")
+      return [].concat(bloqueB(carga, modo), bloqueC(carga, modo), [pasoFinal(modo)]);
     return [].concat(bloqueA(), bloqueB(carga, modo), bloqueC(carga, modo), bloqueD(),
                      [pasoFinal(modo)]);
   }

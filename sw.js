@@ -4,7 +4,7 @@
 //     la pagina nueva podria quedar con las figuras viejas;
 //   - los ESTATICOS (iconos, manifest) van cache-first, porque no cambian.
 // En los dos casos, sin internet se sirve lo cacheado: la app funciona offline.
-var CACHE = "cervicales-v8";
+var CACHE = "cervicales-v9";
 var ARCHIVOS = ["./", "./index.html", "./modelo.js", "./cuerpo3d.js", "./manifest.webmanifest", "./icono.svg",
                 "./icono-192.png", "./icono-512.png", "./icono-maskable.png"];
 
