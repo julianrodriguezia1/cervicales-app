@@ -605,10 +605,10 @@ var FIG = (function(){
     if(e.fase || e.cuenta){
       var ff = grande ? Math.max(16*(W2/(c.canvas.clientWidth || W2)), u*3.1) : u*4.7, t = e.fase.charAt(0).toUpperCase() + e.fase.slice(1);
       c.font = "600 " + ff + "px Inter, system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-      var cu = e.cuenta ? "  " + e.cuenta : "", an2 = c.measureText(t+cu).width + ff*1.7, al = ff*2, yb = H2 - al*.5 - u*2.2;
+      var cu = e.cuenta ? "  " + e.cuenta : "", an2 = c.measureText(t+cu).width + ff*1.7, al = ff*(grande ? 2.7 : 2), yb = H2 - al*.5 - u*2.2;
       c.fillStyle = impresion ? "#fff" : "rgba(10,10,10,.80)"; c.beginPath();
       if(c.roundRect) c.roundRect(W2/2-an2/2, yb-al/2, an2, al, al/2); else c.rect(W2/2-an2/2, yb-al/2, an2, al);
-      c.fill(); c.save(); c.clip(); c.fillStyle = "rgba(255,122,0,.30)";
+      c.fill(); c.save(); c.clip(); c.fillStyle = "rgba(255,122,0,.62)";
       c.fillRect(W2/2-an2/2, yb-al/2, an2*e.av, al); c.restore();
       c.fillStyle = impresion ? "#000" : "#fff"; c.fillText(t+cu, W2/2, yb+ff*.04);
     }
